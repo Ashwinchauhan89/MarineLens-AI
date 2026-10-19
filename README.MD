@@ -432,6 +432,27 @@ git checkout -b feature/your-feature-name
 
 Select and add an appropriate open-source license before distributing the project. Until a license is included, the repository's reuse and redistribution permissions should not be assumed.
 
+## Major Project Team
+
+**Project Title:** MarineLens AI — An AI-Based Marine Heatwave Detection and Forecasting System
+
+### Submitted By
+
+1. **Ashwin Chauhan** — Enrollment No. `0715CS231010`
+2. **Sagar Panchal** — Enrollment No. `0715CS231047`
+3. **Rani Kankhi** — Enrollment No. `0715CS231044`
+
+### Under the Guidance of
+
+**Prof. Priyanka Rathod**  
+Head of Department (HOD)  
+Department of Computer Science and Engineering (CSE) and Artificial Intelligence & Data Science (AI&DS)
+
+### Institution
+
+**Prashanti Institute of Technology & Science**  
+Ujjain, Madhya Pradesh, India
+
 ---
 
 **MarineLens AI**  
