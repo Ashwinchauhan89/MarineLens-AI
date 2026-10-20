@@ -135,3 +135,33 @@ body {
     box-shadow: none !important;
   }
 }
+
+/* Apex Ocean Divers Animated Wave */
+.wave-stroke {
+  animation: moveTheWave 5000ms linear infinite;
+  stroke-dasharray: 0 16 101 16;
+}
+@keyframes moveTheWave {
+  0% {
+    stroke-dashoffset: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    stroke-dashoffset: -133;
+    transform: translate3d(-90px, 0, 0);
+  }
+}
+
+/* Oceanic shimmer & glowing effects */
+.ocean-glow-text {
+  text-shadow: 0 0 30px rgba(0, 194, 209, 0.4), 0 0 60px rgba(34, 149, 246, 0.2);
+}
+.ocean-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ocean-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(0, 194, 209, 0.25);
+  border-color: rgba(0, 194, 209, 0.4);
+}
+

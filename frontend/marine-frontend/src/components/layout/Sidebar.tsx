@@ -22,8 +22,14 @@ import {
 
 export const NAV_ITEMS = [
   {
-    name: 'Overview',
+    name: 'Home (Apex Ocean)',
     href: '/',
+    icon: Compass,
+    description: 'Expeditions & Tours Landing Page',
+  },
+  {
+    name: 'Overview',
+    href: '/overview',
     aliases: ['/overview'],
     icon: LayoutDashboard,
     description: 'Real-time KPIs & regional summary',

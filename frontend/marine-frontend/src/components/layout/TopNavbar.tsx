@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { OCEAN_REGIONS } from '@/constants/regions';
 import { apiClient } from '@/lib/api-client';
 import {
@@ -15,6 +16,7 @@ import {
   AlertTriangle,
   User,
   ExternalLink,
+  Compass,
 } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
 
@@ -109,6 +111,16 @@ export function TopNavbar({
 
         {/* Right: API status & Demo Toggle & Profile */}
         <div className="flex items-center gap-2 sm:gap-4">
+          {/* Home Link */}
+          <Link
+            href="/"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-white/10 bg-[#0B2239]/80 hover:bg-[#123B56] hover:border-cyan-500/40 text-xs text-cyan-300 font-medium transition-colors"
+            title="Return to Apex Ocean Divers Home"
+          >
+            <Compass className="w-3.5 h-3.5 text-[#00C2D1]" />
+            <span className="hidden sm:inline">Apex Home</span>
+          </Link>
+
           {/* Demo mode switch */}
           <button
             type="button"

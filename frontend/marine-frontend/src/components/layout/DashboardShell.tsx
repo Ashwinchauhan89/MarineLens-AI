@@ -1,14 +1,21 @@
 'use client';
 
 import React, { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Sidebar } from './Sidebar';
 import { TopNavbar } from './TopNavbar';
 import { Footer } from './Footer';
 import { RegionProvider, useRegion } from '@/context/RegionContext';
 
 function InnerDashboardShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const { selectedRegionId, setSelectedRegionId } = useRegion();
+
+  // If on the home landing page ('/'), render children directly without the dashboard sidebar/topbar
+  if (pathname === '/') {
+    return <>{children}</>;
+  }
 
   return (
     <div className="min-h-screen bg-[#071521] text-slate-100 flex flex-col">
