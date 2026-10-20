@@ -259,8 +259,7 @@ export function generateForecastResponse(horizonDays = 14, modelId = 'ocean-conv
   const predictions: ForecastResponse['predictions'] = [];
   const baseDate = new Date('2026-10-18T12:00:00Z');
 
-  let currentSst = 29.84;
-  let currentAnomaly = 1.42;
+  const currentAnomaly = 1.42;
 
   for (let step = 1; step <= horizonDays; step++) {
     const d = new Date(baseDate);

@@ -29,13 +29,11 @@ export function TopNavbar({
   selectedRegion,
   onRegionChange,
 }: TopNavbarProps) {
-  const [isDemoMode, setIsDemoMode] = useState(true);
+  const [isDemoMode, setIsDemoMode] = useState(() => apiClient.isDemoMode());
   const [apiStatus, setApiStatus] = useState<'checking' | 'connected' | 'demo'>('demo');
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
 
   useEffect(() => {
-    setIsDemoMode(apiClient.isDemoMode());
-
     // Listen for custom mode change events
     const handleModeChange = (e: Event) => {
       const customEvent = e as CustomEvent<{ demoMode: boolean }>;

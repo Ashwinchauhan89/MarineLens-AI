@@ -41,11 +41,9 @@ export default function OverviewPage() {
   const [forecast, setForecast] = useState<ForecastResponse | null>(null);
   const [inspectedPoint, setInspectedPoint] = useState<PointInspectionData | null>(null);
 
-  const loadData = async (showToast = false) => {
+  const handleRefresh = async () => {
     try {
-      if (showToast) setRefreshing(true);
-      else setLoading(true);
-
+      setRefreshing(true);
       const [kpiRes, obsRes, evRes, fcRes] = await Promise.all([
         marineService.getOverviewMetrics(selectedRegionId),
         marineService.getDailyObservations(selectedRegionId, 90),
@@ -61,21 +59,52 @@ export default function OverviewPage() {
       setObservations(obsRes);
       setEvents(evRes);
       setForecast(fcRes);
-
-      if (showToast) {
-        toast.success(`Data synchronized for ${selectedRegion.name}`);
-      }
+      toast.success(`Data synchronized for ${selectedRegion.name}`);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Failed to fetch marine data';
       toast.error(msg);
     } finally {
-      setLoading(false);
       setRefreshing(false);
     }
   };
 
   useEffect(() => {
-    loadData();
+    let ignore = false;
+    const fetchData = async () => {
+      try {
+        const [kpiRes, obsRes, evRes, fcRes] = await Promise.all([
+          marineService.getOverviewMetrics(selectedRegionId),
+          marineService.getDailyObservations(selectedRegionId, 90),
+          marineService.getEvents(selectedRegionId),
+          marineService.runForecast({
+            region: selectedRegionId,
+            horizonDays: 14,
+            modelId: 'ocean-convlstm-v2',
+          }),
+        ]);
+
+        if (!ignore) {
+          setMetrics(kpiRes);
+          setObservations(obsRes);
+          setEvents(evRes);
+          setForecast(fcRes);
+        }
+      } catch (err: unknown) {
+        if (!ignore) {
+          const msg = err instanceof Error ? err.message : 'Failed to fetch marine data';
+          toast.error(msg);
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchData();
+    return () => {
+      ignore = true;
+    };
   }, [selectedRegionId]);
 
   return (
@@ -105,7 +134,7 @@ export default function OverviewPage() {
 
           <button
             type="button"
-            onClick={() => loadData(true)}
+            onClick={handleRefresh}
             disabled={refreshing}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#123B56] hover:bg-[#1a496b] border border-cyan-500/30 text-cyan-300 text-xs font-medium transition-colors disabled:opacity-50"
             title="Refresh active swath observations"

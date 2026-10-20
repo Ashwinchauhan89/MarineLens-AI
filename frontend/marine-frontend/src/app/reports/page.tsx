@@ -3,7 +3,15 @@
 import React, { useState } from 'react';
 import { useRegion } from '@/context/RegionContext';
 import { marineService } from '@/services/marine-service';
-import { ReportConfig } from '@/types/marine';
+import { ReportConfig, KpiMetrics, MhwEvent } from '@/types/marine';
+
+interface GeneratedReport {
+  reportId: string;
+  generatedAt: string;
+  summary: string;
+  metrics: KpiMetrics;
+  events: MhwEvent[];
+}
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card';
 import {
   FileText,
@@ -45,7 +53,7 @@ export default function ReportsPage() {
   });
 
   const [isGenerating, setIsGenerating] = useState(false);
-  const [generatedReport, setGeneratedReport] = useState<any>(null);
+  const [generatedReport, setGeneratedReport] = useState<GeneratedReport | null>(null);
 
   const handleGenerate = async () => {
     try {
@@ -171,7 +179,7 @@ export default function ReportsPage() {
               <label key={key} className="flex items-center gap-2 cursor-pointer select-none text-slate-300">
                 <input
                   type="checkbox"
-                  checked={(config.sections as any)[key]}
+                  checked={config.sections[key as keyof typeof config.sections]}
                   onChange={e =>
                     setConfig(prev => ({
                       ...prev,
@@ -281,7 +289,7 @@ export default function ReportsPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/5 text-slate-300 text-[11px]">
-                    {generatedReport.events.map((ev: any) => (
+                    {generatedReport.events.map((ev: MhwEvent) => (
                       <tr key={ev.id}>
                         <td className="p-2.5 pl-4 font-mono text-cyan-400">{ev.id}</td>
                         <td className="p-2.5 font-medium text-white">{ev.name}</td>
@@ -317,7 +325,7 @@ export default function ReportsPage() {
         </div>
       ) : (
         <Card className="p-12 text-center text-slate-400 text-xs border-dashed border-white/10">
-          Configure the sections above and click <strong>"Assemble & Preview Report"</strong> to generate a diagnostic briefing.
+          Configure the sections above and click <strong>&ldquo;Assemble &amp; Preview Report&rdquo;</strong> to generate a diagnostic briefing.
         </Card>
       )}
     </div>

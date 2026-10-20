@@ -28,7 +28,7 @@ export default function ForecastLabPage() {
 
   const [selectedModelId, setSelectedModelId] = useState<string>(FORECAST_MODELS[0].id);
   const [selectedHorizon, setSelectedHorizon] = useState<number>(14);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [forecast, setForecast] = useState<ForecastResponse | null>(null);
 
   const selectedModel = FORECAST_MODELS.find(m => m.id === selectedModelId) || FORECAST_MODELS[0];
@@ -52,7 +52,33 @@ export default function ForecastLabPage() {
   };
 
   useEffect(() => {
-    handleRunForecast();
+    let ignore = false;
+    const fetchForecast = async () => {
+      try {
+        const res = await marineService.runForecast({
+          region: selectedRegionId,
+          horizonDays: selectedHorizon,
+          modelId: selectedModelId,
+        });
+        if (!ignore) {
+          setForecast(res);
+        }
+      } catch (err: unknown) {
+        if (!ignore) {
+          const msg = err instanceof Error ? err.message : 'Forecasting request failed';
+          toast.error(msg);
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchForecast();
+    return () => {
+      ignore = true;
+    };
   }, [selectedRegionId, selectedModelId, selectedHorizon]);
 
   return (

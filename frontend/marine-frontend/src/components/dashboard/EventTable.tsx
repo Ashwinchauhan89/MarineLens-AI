@@ -52,8 +52,8 @@ export function EventTable({
         return matchesSearch && matchesCategory && matchesStatus;
       })
       .sort((a, b) => {
-        let valA = a[sortField];
-        let valB = b[sortField];
+        const valA = a[sortField];
+        const valB = b[sortField];
 
         if (typeof valA === 'string') {
           return sortAsc

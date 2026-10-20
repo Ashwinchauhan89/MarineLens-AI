@@ -26,8 +26,7 @@ import { downloadCsv } from '@/lib/export-csv';
 export default function DetectionPage() {
   const { selectedRegion, selectedRegionId } = useRegion();
 
-  const [params, setParams] = useState<DetectionParams>({
-    region: selectedRegionId,
+  const [params, setParams] = useState<Omit<DetectionParams, 'region'>>({
     startDate: '2026-01-01',
     endDate: '2026-10-18',
     climatologyPeriod: '1991-2020',
@@ -39,14 +38,13 @@ export default function DetectionPage() {
   const [isRunning, setIsRunning] = useState(false);
   const [result, setResult] = useState<DetectionRunResult | null>(null);
 
-  useEffect(() => {
-    setParams(prev => ({ ...prev, region: selectedRegionId }));
-  }, [selectedRegionId]);
-
   const handleRunDetection = async () => {
     try {
       setIsRunning(true);
-      const res = await marineService.runDetection(params);
+      const res = await marineService.runDetection({
+        ...params,
+        region: selectedRegionId,
+      });
       setResult(res);
       toast.success(`Detection executed: ${res.totalEventsDetected} MHW events detected across ${selectedRegion.name}`);
     } catch (err: unknown) {
@@ -57,18 +55,38 @@ export default function DetectionPage() {
     }
   };
 
-  // Run on mount
+  // Run on mount or region change
   useEffect(() => {
-    handleRunDetection();
+    let ignore = false;
+    const run = async () => {
+      try {
+        const res = await marineService.runDetection({
+          ...params,
+          region: selectedRegionId,
+        });
+        if (!ignore) {
+          setResult(res);
+        }
+      } catch (err: unknown) {
+        if (!ignore) {
+          const msg = err instanceof Error ? err.message : 'Detection failed';
+          toast.error(msg);
+        }
+      }
+    };
+    run();
+    return () => {
+      ignore = true;
+    };
   }, [selectedRegionId]);
 
   const handleExportSummary = () => {
     if (!result) return;
     downloadCsv(
-      `detection_run_${params.region}_${params.climatologyPeriod}.csv`,
+      `detection_run_${selectedRegionId}_${params.climatologyPeriod}.csv`,
       ['Parameter', 'Value'],
       [
-        ['Region', params.region],
+        ['Region', selectedRegionId],
         ['Start Date', params.startDate],
         ['End Date', params.endDate],
         ['Climatology Period', params.climatologyPeriod],

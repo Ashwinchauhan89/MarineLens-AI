@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { OCEAN_REGIONS, DEFAULT_REGION } from '@/constants/regions';
 import { RegionInfo } from '@/types/marine';
 
@@ -17,16 +17,19 @@ const RegionContext = createContext<RegionContextType>({
 });
 
 export function RegionProvider({ children }: { children: React.ReactNode }) {
-  const [selectedRegionId, setSelectedRegionIdState] = useState<string>(DEFAULT_REGION.id);
-
-  useEffect(() => {
+  const [selectedRegionId, setSelectedRegionIdState] = useState<string>(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('marinelens_selected_region');
-      if (stored && OCEAN_REGIONS.some(r => r.id === stored)) {
-        setSelectedRegionIdState(stored);
+      try {
+        const stored = localStorage.getItem('marinelens_selected_region');
+        if (stored && OCEAN_REGIONS.some(r => r.id === stored)) {
+          return stored;
+        }
+      } catch {
+        // Fallback to default
       }
     }
-  }, []);
+    return DEFAULT_REGION.id;
+  });
 
   const setSelectedRegionId = (id: string) => {
     setSelectedRegionIdState(id);

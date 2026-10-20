@@ -39,6 +39,8 @@ function InnerDashboardShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+
+
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   return (
     <RegionProvider>
@@ -46,3 +48,4 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     </RegionProvider>
   );
 }
+

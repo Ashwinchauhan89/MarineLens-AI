@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { apiClient } from '@/lib/api-client';
-import { APP_CONFIG } from '@/lib/config';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card';
 import {
   Settings,
@@ -20,8 +19,8 @@ import { Badge } from '@/components/ui/Badge';
 import { toast } from 'sonner';
 
 export default function SettingsPage() {
-  const [apiUrl, setApiUrl] = useState(APP_CONFIG.apiBaseUrl);
-  const [demoMode, setDemoMode] = useState(true);
+  const [apiUrl, setApiUrl] = useState(() => apiClient.getBaseUrl());
+  const [demoMode, setDemoMode] = useState(() => apiClient.isDemoMode());
   const [climatologyBase, setClimatologyBase] = useState('1991-2020');
   const [percentile, setPercentile] = useState(90);
   const [minDuration, setMinDuration] = useState(5);
@@ -35,11 +34,6 @@ export default function SettingsPage() {
     latencyMs?: number;
     error?: string;
   }>({ tested: false, ok: false });
-
-  useEffect(() => {
-    setDemoMode(apiClient.isDemoMode());
-    setApiUrl(apiClient.getBaseUrl());
-  }, []);
 
   const handleSaveApiUrl = () => {
     apiClient.setBaseUrl(apiUrl);
@@ -237,7 +231,7 @@ export default function SettingsPage() {
             <label className="text-slate-300 font-medium block">Display Temperature Unit</label>
             <select
               value={unitSystem}
-              onChange={e => setUnitSystem(e.target.value as any)}
+              onChange={e => setUnitSystem(e.target.value as 'celsius' | 'kelvin')}
               className="w-full p-2.5 rounded-xl bg-[#071521] border border-white/10 text-slate-200 outline-none"
             >
               <option value="celsius">Celsius (°C)</option>
