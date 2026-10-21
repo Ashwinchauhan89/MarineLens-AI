@@ -29,10 +29,10 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
             Ready For The Blue?
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            From Your First Dive to Your Wildest Expedition, the Ocean Awaits You.
+           See Beyond the Surface. Track Marine Heatwaves. Protect Ocean Futures.
           </h2>
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
-            Whether it’s your first dive or your next great expedition, Apex Ocean Divers will guide you into a world of wonder and help you protect the seas you love.
+            Explore ocean conditions, monitor marine heatwaves, and turn ocean data into actionable insights with MarineLens AI.
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -235,7 +235,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
         {/* Bottom copyright & scroll-to-top bar */}
         <div className="mt-14 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © 2026 <strong className="text-white">Apex Ocean Divers</strong>. FOR DIVERS* All Rights Reserved.
+            © 2026 <strong className="text-white">MarineLens AI</strong>. All Rights Reserved.
           </div>
 
           <div className="flex items-center gap-6">
