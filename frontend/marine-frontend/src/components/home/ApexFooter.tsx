@@ -2,14 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { BrandLogo } from '@/components/branding/BrandLogo';
 import {
   Phone,
   Mail,
   MapPin,
-  Waves,
   BrainCircuit,
   ArrowUp,
-  ShieldCheck,
 } from 'lucide-react';
 
 interface ApexFooterProps {
@@ -62,16 +61,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Col 1: Brand & About */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <img
-                src="https://apexoceandivers.com/wp-content/uploads/2025/09/AOD-Logo.webp"
-                alt="Apex Ocean Divers"
-                className="max-h-12 w-auto object-contain"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-            </div>
+            <BrandLogo iconSize={44} />
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
               Plunge into a breathtaking ocean safari — where vibrant reefs, playful marine life, and endless blue horizons await. Dive deep, explore hidden wonders, and let every splash spark unforgettable adventure.
             </p>

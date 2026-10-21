@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import { BrandLogo } from '@/components/branding/BrandLogo';
 import {
   LayoutDashboard,
   Waves,
@@ -22,10 +23,10 @@ import {
 
 export const NAV_ITEMS = [
   {
-    name: 'Home (Apex Ocean)',
+    name: 'Home (MarineLens AI)',
     href: '/',
     icon: Compass,
-    description: 'Expeditions & Tours Landing Page',
+    description: 'MarineLens AI landing page',
   },
   {
     name: 'Overview',
@@ -128,19 +129,7 @@ export function Sidebar({ isMobileOpen, onMobileClose }: SidebarProps) {
             onClick={onMobileClose}
             className="flex items-center gap-3 overflow-hidden group"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#00C2D1] via-[#0EA5E9] to-[#123B56] flex items-center justify-center shrink-0 shadow-lg shadow-cyan-900/30 group-hover:scale-105 transition-transform">
-              <Compass className="w-5 h-5 text-white" />
-            </div>
-            {!isCollapsed && (
-              <div className="flex flex-col truncate">
-                <span className="text-sm font-bold tracking-tight text-white flex items-center gap-1.5">
-                  MarineLens <span className="text-[#00C2D1]">AI</span>
-                </span>
-                <span className="text-[10px] text-cyan-400/80 font-mono tracking-wider uppercase">
-                  Ocean Heatwave System
-                </span>
-              </div>
-            )}
+            <BrandLogo compact={isCollapsed} iconSize={36} showTagline={!isCollapsed} />
           </Link>
 
           {/* Desktop collapse toggle */}
