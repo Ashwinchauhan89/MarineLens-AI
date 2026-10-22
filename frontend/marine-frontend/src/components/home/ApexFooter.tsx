@@ -41,6 +41,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
               className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#00C2D1] to-[#0284c7] hover:from-[#39d5c8] hover:to-[#0284c7] text-[#071521] font-bold text-xs uppercase tracking-wider shadow-xl shadow-cyan-500/25 cursor-pointer transition-all"
             >
               Plan Your Adventure
+              MarineLens
             </button>
 
             <a
