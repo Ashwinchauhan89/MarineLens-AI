@@ -69,7 +69,7 @@ export function ApexHero({ onOpenBooking }: ApexHeroProps) {
 
         {/* Main Title */}
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-6 max-w-4xl drop-shadow-lg">
-          Unleash Your <br />
+          MarineLens - AI <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-[#00C2D1] ocean-glow-text">
             Inner Ocean Explorer
           </span>
