@@ -60,7 +60,7 @@ Activate it:
 
 **Windows PowerShell**
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\activate.bat
 ```
 
 **macOS / Linux**
