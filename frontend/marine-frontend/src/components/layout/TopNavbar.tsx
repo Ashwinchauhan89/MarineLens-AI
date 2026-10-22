@@ -6,18 +6,14 @@ import { OCEAN_REGIONS } from '@/constants/regions';
 import { apiClient } from '@/lib/api-client';
 import {
   Menu,
-  Activity,
   Globe2,
   Calendar,
   ToggleLeft,
   ToggleRight,
   Database,
-  CheckCircle2,
   AlertTriangle,
-  User,
-  ExternalLink,
-  Compass,
 } from 'lucide-react';
+import { BrandLogo } from '@/components/branding/BrandLogo';
 import { Modal } from '@/components/ui/Modal';
 import { useUser, UserButton } from '@clerk/nextjs';
 
@@ -71,8 +67,11 @@ export function TopNavbar({
     }
   };
 
+<<<<<<< HEAD
   const { user, isLoaded } = useUser();
   const currentRegionObj = OCEAN_REGIONS.find(r => r.id === selectedRegion) || OCEAN_REGIONS[0];
+=======
+>>>>>>> fe4285113d91487edd17333533728b1cb375e747
 
 
   return (
@@ -119,10 +118,11 @@ export function TopNavbar({
           <Link
             href="/"
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-white/10 bg-[#0B2239]/80 hover:bg-[#123B56] hover:border-cyan-500/40 text-xs text-cyan-300 font-medium transition-colors"
-            title="Return to Apex Ocean Divers Home"
+            title="Return to MarineLens AI home"
+            aria-label="Return to MarineLens AI home"
           >
-            <Compass className="w-3.5 h-3.5 text-[#00C2D1]" />
-            <span className="hidden sm:inline">Apex Home</span>
+            <BrandLogo compact iconSize={24} />
+            <span className="hidden sm:inline">Home</span>
           </Link>
 
           {/* Demo mode switch */}

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <style>
+    /* Magnifying Glass floating animation */
+    @keyframes floatGlass {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+    
+    /* Top wave horizontal flow */
+    @keyframes flowTop {
+      0%, 100% { transform: translateX(-12px); }
+      50% { transform: translateX(12px); }
+    }
+    
+    /* Bottom wave horizontal flow (opposite direction) */
+    @keyframes flowBottom {
+      0%, 100% { transform: translateX(12px); }
+      50% { transform: translateX(-12px); }
+    }
+    
+    /* Glowing/pulsing effect for the dot */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.4); opacity: 1; }
+    }
+
+    .glass-group {
+      animation: floatGlass 4s ease-in-out infinite;
+      transform-origin: 240px 230px;
+    }
+    .wave-top {
+      animation: flowTop 3.5s ease-in-out infinite;
+    }
+    .wave-bottom {
+      animation: flowBottom 4s ease-in-out infinite;
+    }
+    .glow-dot {
+      animation: pulseDot 2.5s ease-in-out infinite;
+      transform-origin: 240px 150px;
+    }
+  </style>
+
+  <defs>
+    <!-- Clipping mask ताकि लहरें ग्लास के बाहर न निकलें -->
+    <clipPath id="glassInner">
+      <circle cx="240" cy="230" r="117" />
+    </clipPath>
+  </defs>
+
+  <!-- Background Squircle -->
+  <rect x="46" y="46" width="420" height="420" rx="95" ry="95" fill="#061826" stroke="#007b8f" stroke-width="12" />
+
+  <!-- Main Animated Group (Glass and Contents) -->
+  <g class="glass-group">
+    
+    <!-- Handle & Handle Bulb -->
+    <line x1="325" y1="315" x2="385" y2="375" stroke="#00e5ff" stroke-width="20" stroke-linecap="round" />
+    <circle cx="390" cy="380" r="14" fill="#00e5ff" />
+    
+    <!-- Magnifying Glass Outer Ring -->
+    <circle cx="240" cy="230" r="125" fill="none" stroke="#00e5ff" stroke-width="16" />
+
+    <!-- Inner Content (Waves & Dot) constrained by Clip Path -->
+    <g clip-path="url(#glassInner)">
+      
+      <!-- Pulsing Sun / Moon Dot -->
+      <circle class="glow-dot" cx="240" cy="150" r="12" fill="#90f4ff" />
+
+      <!-- Top Wave (Light Cyan) -->
+      <path class="wave-top" d="M 80 205 Q 110 180, 140 205 T 200 205 T 260 205 T 320 205 T 380 205 T 440 205" fill="none" stroke="#90f4ff" stroke-width="14" stroke-linecap="round" />
+
+      <!-- Bottom Wave (Bright Cyan) -->
+      <path class="wave-bottom" d="M 80 250 Q 110 225, 140 250 T 200 250 T 260 250 T 320 250 T 380 250 T 440 250" fill="none" stroke="#00e5ff" stroke-width="14" stroke-linecap="round" />
+            
+    </g>
+  </g>
+</svg>
