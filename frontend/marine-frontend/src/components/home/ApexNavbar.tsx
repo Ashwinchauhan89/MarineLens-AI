@@ -10,14 +10,6 @@ import {
   ChevronDown,
   Waves,
   BrainCircuit,
-<<<<<<< HEAD
-  Shield,
-  Anchor,
-  Sparkles,
-  LogIn,
-  UserPlus,
-=======
->>>>>>> fe4285113d91487edd17333533728b1cb375e747
 } from 'lucide-react';
 import { Show, UserButton } from '@clerk/nextjs';
 

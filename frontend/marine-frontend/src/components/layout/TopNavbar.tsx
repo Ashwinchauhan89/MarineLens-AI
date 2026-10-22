@@ -67,11 +67,8 @@ export function TopNavbar({
     }
   };
 
-<<<<<<< HEAD
   const { user, isLoaded } = useUser();
-  const currentRegionObj = OCEAN_REGIONS.find(r => r.id === selectedRegion) || OCEAN_REGIONS[0];
-=======
->>>>>>> fe4285113d91487edd17333533728b1cb375e747
+
 
 
   return (
