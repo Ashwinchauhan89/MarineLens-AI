@@ -2,17 +2,14 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { BrandLogo } from '@/components/branding/BrandLogo';
 import {
   Menu,
   X,
-  Compass,
   Phone,
   ChevronDown,
   Waves,
   BrainCircuit,
-  Shield,
-  Anchor,
-  Sparkles,
 } from 'lucide-react';
 
 interface ApexNavbarProps {
@@ -45,7 +42,7 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
             </span>
             <span className="text-white/20">|</span>
             <span className="text-slate-400">
-              TripAdvisor Travelers' Choice 2025 • Max 6 Divers Per Boat
+              TripAdvisor Travelers&apos; Choice 2025 • Max 6 Divers Per Boat
             </span>
           </div>
 
@@ -83,28 +80,7 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             {/* Logo image with fallback */}
-            <div className="relative h-10 w-44 sm:w-52 flex items-center">
-              <img
-                src="https://apexoceandivers.com/wp-content/uploads/2025/09/AOD-Logo.webp"
-                alt="Apex Ocean Divers"
-                className="max-h-10 w-auto object-contain brightness-105"
-                onError={(e) => {
-                  // Fallback to text logo if blocked
-                  const target = e.currentTarget;
-                  target.style.display = 'none';
-                  const fallback = target.nextElementSibling;
-                  if (fallback) fallback.classList.remove('hidden');
-                }}
-              />
-              <div className="hidden flex-col">
-                <span className="text-lg font-black tracking-wider text-white uppercase group-hover:text-cyan-300 transition-colors">
-                  APEX OCEAN
-                </span>
-                <span className="text-[10px] tracking-[0.2em] text-[#00C2D1] font-semibold">
-                  DIVERS • CABO SAN LUCAS
-                </span>
-              </div>
-            </div>
+            <BrandLogo iconSize={40} className="group-hover:opacity-90 transition-opacity" />
           </Link>
 
           {/* Desktop Nav Items */}
