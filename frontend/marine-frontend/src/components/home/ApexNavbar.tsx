@@ -13,7 +13,11 @@ import {
   Shield,
   Anchor,
   Sparkles,
+  LogIn,
+  UserPlus,
 } from 'lucide-react';
+import { Show, UserButton } from '@clerk/nextjs';
+
 
 interface ApexNavbarProps {
   onOpenBooking: (tourName?: string) => void;
@@ -45,7 +49,7 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
             </span>
             <span className="text-white/20">|</span>
             <span className="text-slate-400">
-              TripAdvisor Travelers' Choice 2025 • Max 6 Divers Per Boat
+              TripAdvisor Travelers&apos; Choice 2025 • Max 6 Divers Per Boat
             </span>
           </div>
 
@@ -247,6 +251,7 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
             </a>
 
             {/* MarineLens AI Link with pulse */}
+            {/* MarineLens AI Link with pulse */}
             <Link
               href="/overview"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-950/60 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-900/60 hover:text-white transition-all text-xs font-semibold shadow-sm"
@@ -260,6 +265,39 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
 
           {/* Right Action CTA */}
           <div className="hidden sm:flex items-center gap-3">
+            {/* SignedOut: Show Sign In and Sign Up buttons */}
+            <Show when="signed-out">
+              <Link
+                href="/sign-in"
+                className="text-xs font-semibold text-slate-300 hover:text-cyan-300 transition-colors px-2 py-1"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/sign-up"
+                className="px-3 py-1.5 rounded-xl border border-cyan-500/40 bg-cyan-950/40 hover:bg-cyan-900/60 text-cyan-300 text-xs font-semibold transition-all"
+              >
+                Sign Up
+              </Link>
+            </Show>
+
+            {/* SignedIn: Show User Profile Button & Dashboard Access */}
+            <Show when="signed-in">
+              <Link
+                href="/overview"
+                className="text-xs font-medium text-slate-300 hover:text-white transition-colors"
+              >
+                Dashboard
+              </Link>
+              <UserButton
+                appearance={{
+                  elements: {
+                    userButtonAvatarBox: 'w-8 h-8 border border-cyan-400/50 shadow-md shadow-cyan-950/50',
+                  },
+                }}
+              />
+            </Show>
+
             <a
               href="https://api.whatsapp.com/send?phone=526242672351"
               target="_blank"
@@ -348,8 +386,42 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                 Contact & Marina Location
               </a>
 
+              {/* Auth links for mobile */}
+              <div className="pt-2 border-t border-white/10 space-y-2">
+                <Show when="signed-out">
+                  <div className="grid grid-cols-2 gap-2">
+                    <Link
+                      href="/sign-in"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="py-2.5 px-3 rounded-xl bg-white/5 border border-white/10 text-center text-xs font-semibold text-slate-200 hover:text-white"
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      href="/sign-up"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="py-2.5 px-3 rounded-xl bg-cyan-950/60 border border-cyan-500/40 text-center text-xs font-semibold text-cyan-300 hover:bg-cyan-900/60"
+                    >
+                      Sign Up
+                    </Link>
+                  </div>
+                </Show>
+                <Show when="signed-in">
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#0B2239] border border-white/10">
+                    <span className="text-xs text-slate-300">Account Session</span>
+                    <UserButton
+                      appearance={{
+                        elements: {
+                          userButtonAvatarBox: 'w-7 h-7 border border-cyan-400/40',
+                        },
+                      }}
+                    />
+                  </div>
+                </Show>
+              </div>
+
               {/* Portal link */}
-              <div className="pt-2 border-t border-white/10">
+              <div className="pt-1">
                 <Link
                   href="/overview"
                   onClick={() => setMobileMenuOpen(false)}

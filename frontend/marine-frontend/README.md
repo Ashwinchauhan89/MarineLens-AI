@@ -101,17 +101,47 @@ GET  /health
 npm install
 ```
 
-### 2. Run Development Server
+### 2. Configure Clerk Authentication & Environment Variables
+
+Copy `.env.example` to `.env.local`:
+```bash
+cp .env.example .env.local
+```
+
+Populate your Clerk API credentials in `.env.local`:
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
+
+# Route redirection configuration
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/overview
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/overview
+```
+
+#### Clerk Dashboard Setup Steps:
+1. Create or open your application in the [Clerk Dashboard](https://dashboard.clerk.com).
+2. Under **Configure > User & Authentication > Email, Phone, & Username**, enable your desired sign-in methods (e.g. Email / Password or Email Code / Link).
+3. Under **Developers > API Keys**, copy the **Publishable key** and **Secret key** into your `.env.local` file.
+4. Restart your development server.
+
+#### Route Protection Policy:
+- **Public Routes**: Only the Home Page (`/`), `/sign-in(.*)`, and `/sign-up(.*)` are accessible without authentication.
+- **Protected Routes**: All operational and analytical modules (`/overview`, `/monitor`, `/detection`, `/forecast`, `/historical`, `/indicators`, `/reports`, `/data-sources`, `/settings`, and API endpoints) enforce authentication via Next.js `clerkMiddleware`. Unauthenticated visitors are automatically redirected to `/sign-in` and returned to their destination route after signing in.
+
+### 3. Run Development Server
 ```bash
 npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 3. Production Build & Validation
+### 4. Production Build & Validation
 ```bash
 npm run build
 npm run start
 ```
+
 
 ---
 

@@ -12,10 +12,11 @@ function InnerDashboardShell({ children }: { children: React.ReactNode }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const { selectedRegionId, setSelectedRegionId } = useRegion();
 
-  // If on the home landing page ('/'), render children directly without the dashboard sidebar/topbar
-  if (pathname === '/') {
+  // If on the home landing page ('/') or auth routes ('/sign-in', '/sign-up'), render children directly without the dashboard sidebar/topbar
+  if (pathname === '/' || pathname.startsWith('/sign-in') || pathname.startsWith('/sign-up')) {
     return <>{children}</>;
   }
+
 
   return (
     <div className="min-h-screen bg-[#071521] text-slate-100 flex flex-col">

@@ -33,7 +33,7 @@ export function ProgramBlue({ onOpenBooking }: ProgramBlueProps) {
               {/* Floating quote card */}
               <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-[#071b2d]/90 backdrop-blur-md border border-cyan-500/30">
                 <p className="text-xs sm:text-sm text-cyan-200 italic font-light">
-                  "Our mission is to get people to fall in love with the ocean, so they can protect it. Connect &amp; Protect."
+                  &ldquo;Our mission is to get people to fall in love with the ocean, so they can protect it. Connect &amp; Protect.&rdquo;
                 </p>
                 <div className="mt-2 text-[11px] font-semibold text-white">
                   — Alexander Schmidt Márquez, Founder
@@ -95,7 +95,7 @@ export function ProgramBlue({ onOpenBooking }: ProgramBlueProps) {
                 </div>
                 <h4 className="text-sm font-semibold text-white mb-1">Cabo Pulmo Reef Defense</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Monitoring coral thermal stress and fish biomass in the Sea of Cortez's premier marine reserve.
+                  Monitoring coral thermal stress and fish biomass in the Sea of Cortez&apos;s premier marine reserve.
                 </p>
               </div>
 

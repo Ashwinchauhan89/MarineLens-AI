@@ -19,6 +19,8 @@ import {
   Compass,
 } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
+import { useUser, UserButton } from '@clerk/nextjs';
+
 
 interface TopNavbarProps {
   onMobileMenuClick: () => void;
@@ -69,7 +71,9 @@ export function TopNavbar({
     }
   };
 
+  const { user, isLoaded } = useUser();
   const currentRegionObj = OCEAN_REGIONS.find(r => r.id === selectedRegion) || OCEAN_REGIONS[0];
+
 
   return (
     <>
@@ -158,20 +162,41 @@ export function TopNavbar({
             )}
           </div>
 
-          {/* Profile / Academic Investigator Trigger */}
+          {/* Scientific Investigator Info Trigger */}
           <button
             type="button"
             onClick={() => setIsProfileModalOpen(true)}
-            className="flex items-center gap-2 p-1.5 rounded-xl border border-white/10 bg-[#0B2239] hover:border-cyan-500/40 text-slate-300 transition-colors"
-            title="Scientific Investigator Profile"
+            className="flex items-center gap-1.5 p-1.5 px-2.5 rounded-xl border border-white/10 bg-[#0B2239] hover:border-cyan-500/40 text-slate-300 transition-colors"
+            title="Scientific Investigator Profile & System Documentation"
           >
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#123B56] to-[#00C2D1]/40 flex items-center justify-center text-cyan-300 text-xs font-semibold">
+            <div className="w-5 h-5 rounded-md bg-gradient-to-tr from-[#123B56] to-[#00C2D1]/40 flex items-center justify-center text-cyan-300 text-[10px] font-semibold">
               ML
             </div>
-            <span className="text-xs font-medium text-slate-200 hidden xl:inline pr-1">
-              MarineLab
+            <span className="text-xs font-medium text-slate-300 hidden xl:inline">
+              About MarineLab
             </span>
           </button>
+
+          {/* Clerk User Button & Profile Pill */}
+          <div className="flex items-center gap-2 pl-1 border-l border-white/10">
+            {isLoaded && user && (
+              <div className="hidden md:flex flex-col text-right">
+                <span className="text-xs font-semibold text-white truncate max-w-[140px]">
+                  {user.fullName || user.firstName || 'Investigator'}
+                </span>
+                <span className="text-[10px] text-cyan-400/80 font-mono truncate max-w-[140px]">
+                  {user.primaryEmailAddress?.emailAddress || 'Authenticated'}
+                </span>
+              </div>
+            )}
+            <UserButton
+              appearance={{
+                elements: {
+                  userButtonAvatarBox: 'w-8 h-8 border border-cyan-400/50 shadow-md shadow-cyan-950/50',
+                },
+              }}
+            />
+          </div>
         </div>
       </header>
 

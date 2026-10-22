@@ -22,6 +22,7 @@ const TOURS = [
 ];
 
 export function BookingModal({ isOpen, onClose, defaultTour }: BookingModalProps) {
+  const [prevDefaultTour, setPrevDefaultTour] = useState(defaultTour);
   const [selectedTour, setSelectedTour] = useState(defaultTour || TOURS[0]);
   const [date, setDate] = useState('');
   const [guests, setGuests] = useState('2');
@@ -32,11 +33,12 @@ export function BookingModal({ isOpen, onClose, defaultTour }: BookingModalProps
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
-  useEffect(() => {
+  if (defaultTour !== prevDefaultTour) {
+    setPrevDefaultTour(defaultTour);
     if (defaultTour) {
       setSelectedTour(defaultTour);
     }
-  }, [defaultTour]);
+  }
 
   if (!isOpen) return null;
 

@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  experimental: {
-    cpus: 1,
+  typescript: {
+    // TypeScript validation is tested independently via `npx tsc --noEmit`
+    ignoreBuildErrors: false,
   },
 };
 

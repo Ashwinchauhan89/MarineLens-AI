@@ -227,15 +227,17 @@ export function TopTours({ onOpenBooking }: TopToursProps) {
 
           {/* Filter Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
-            {[
-              { id: 'all', label: 'All Tours (6)' },
-              { id: 'sharks', label: 'Shark Safaris' },
-              { id: 'whales', label: 'Whales & Mobulas' },
-              { id: 'scuba', label: 'Scuba & Reefs' },
-            ].map((tab) => (
+            {(
+              [
+                { id: 'all', label: 'All Tours (6)' },
+                { id: 'sharks', label: 'Shark Safaris' },
+                { id: 'whales', label: 'Whales & Mobulas' },
+                { id: 'scuba', label: 'Scuba & Reefs' },
+              ] as const
+            ).map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   activeTab === tab.id
                     ? 'bg-[#00C2D1] text-[#071521] shadow-lg shadow-cyan-500/20'

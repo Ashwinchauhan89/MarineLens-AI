@@ -48,7 +48,7 @@ export function ApexHero({ onOpenBooking }: ApexHeroProps) {
               <Award className="w-3.5 h-3.5" />
               <span>Top Rated In Cabo</span>
             </div>
-            <div className="text-xs font-semibold text-white">Travelers' Choice 2025</div>
+            <div className="text-xs font-semibold text-white">Travelers&apos; Choice 2025</div>
             <div className="text-[11px] text-slate-300">#1 Ethical Pelagic Safaris</div>
           </div>
         </div>

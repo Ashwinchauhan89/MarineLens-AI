@@ -14,9 +14,14 @@ import {
   Layers,
   Thermometer,
   ShieldCheck,
+  User,
+  LogOut,
+  Key,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { toast } from 'sonner';
+import { useUser, SignOutButton } from '@clerk/nextjs';
+
 
 export default function SettingsPage() {
   const [apiUrl, setApiUrl] = useState(() => apiClient.getBaseUrl());
@@ -65,6 +70,8 @@ export default function SettingsPage() {
     }
   };
 
+  const { user, isLoaded } = useUser();
+
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
       {/* Header */}
@@ -79,9 +86,58 @@ export default function SettingsPage() {
           </Badge>
         </div>
         <p className="text-xs sm:text-sm text-slate-400 mt-1">
-          Configure backend API integration, scientific climatology baselines, and detection thresholds
+          Configure investigator credentials, backend API integration, scientific climatology baselines, and detection thresholds
         </p>
       </div>
+
+      {/* Authenticated Investigator Profile Card */}
+      <Card className="p-5 border-cyan-500/20 bg-[#0B2239]/90">
+        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+          <div className="flex items-center gap-2">
+            <User className="w-4 h-4 text-[#00C2D1]" />
+            <div>
+              <h3 className="text-sm font-semibold text-white">Authenticated Investigator Session</h3>
+              <span className="text-[10px] text-slate-400">Clerk Identity & Access Controls</span>
+            </div>
+          </div>
+          <SignOutButton redirectUrl="/">
+            <button
+              type="button"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-medium transition-all"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign Out</span>
+            </button>
+          </SignOutButton>
+        </div>
+
+        {isLoaded && user ? (
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-3 rounded-xl bg-[#071521] border border-white/5 space-y-1">
+              <span className="text-slate-400 block text-[11px]">Investigator Name</span>
+              <span className="font-semibold text-white">{user.fullName || user.firstName || 'Authorized Researcher'}</span>
+            </div>
+            <div className="p-3 rounded-xl bg-[#071521] border border-white/5 space-y-1">
+              <span className="text-slate-400 block text-[11px]">Primary Email</span>
+              <span className="font-mono text-cyan-300 truncate block">
+                {user.primaryEmailAddress?.emailAddress || 'N/A'}
+              </span>
+            </div>
+            <div className="p-3 rounded-xl bg-[#071521] border border-white/5 space-y-1">
+              <span className="text-slate-400 block text-[11px]">Access Status</span>
+              <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Authorized Session
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className="p-3 rounded-xl bg-[#071521] border border-white/5 text-xs text-slate-400 animate-pulse">
+            Loading session identity...
+          </div>
+        )}
+      </Card>
+
 
       {/* Backend API Integration Card */}
       <Card className="p-5 border-cyan-500/20 bg-[#0B2239]/90">
