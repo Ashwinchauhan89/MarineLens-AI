@@ -26,10 +26,10 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
       <div className="bg-gradient-to-r from-[#031b2e] via-[#052b47] to-[#031b2e] border-b border-cyan-500/20 py-16 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto text-center space-y-6">
           <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#00C2D1]">
-            Ready For The Blue?
+            Understand Our Changing Oceans
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-           See Beyond the Surface. Track Marine Heatwaves. Protect Ocean Futures.
+            See Beyond the Surface. Track Marine Heatwaves. Protect Ocean Futures.
           </h2>
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
             Explore ocean conditions, monitor marine heatwaves, and turn ocean data into actionable insights with MarineLens AI.
@@ -40,18 +40,17 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
               onClick={() => onOpenBooking()}
               className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#00C2D1] to-[#0284c7] hover:from-[#39d5c8] hover:to-[#0284c7] text-[#071521] font-bold text-xs uppercase tracking-wider shadow-xl shadow-cyan-500/25 cursor-pointer transition-all"
             >
-              Plan Your Adventure
-              MarineLens
+              Monitor. Predict. Protect.
             </button>
 
             <a
-              href="https://api.whatsapp.com/send?phone=526242672351"
+              href="https://api.whatsapp.com/send?phone=917879957988"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-6 py-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
             >
               <Phone className="w-4 h-4 text-[#25D366]" />
-              <span>+52 624 267 2351</span>
+              <span>+91 9770704470</span>
             </a>
           </div>
         </div>
@@ -64,13 +63,12 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
           <div className="lg:col-span-2 space-y-4">
             <BrandLogo iconSize={44} />
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Plunge into a breathtaking ocean safari — where vibrant reefs, playful marine life, and endless blue horizons await. Dive deep, explore hidden wonders, and let every splash spark unforgettable adventure.
-            </p>
+              Monitor sea surface temperatures, explore marine heatwaves, analyze historical ocean trends, and investigate experimental forecasts—all in one place. MarineLens AI transforms ocean data into meaningful insights to help researchers and ocean enthusiasts better understand a changing marine environment.            </p>
 
             {/* Social Icons */}
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://api.whatsapp.com/send?phone=526242672351"
+                href="https://api.whatsapp.com/send?phone=917879957988"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#25D366]/20 border border-white/10 hover:border-[#25D366]/40 flex items-center justify-center text-slate-300 hover:text-[#25D366] transition-all"
@@ -80,7 +78,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
               </a>
 
               <a
-                href="https://www.instagram.com/apexoceandivers"
+                href="https://www.instagram.com/marinelens-ai"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-xl bg-white/5 hover:bg-pink-500/20 border border-white/10 hover:border-pink-500/40 flex items-center justify-center text-slate-300 hover:text-pink-400 transition-all"
@@ -92,7 +90,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
               </a>
 
               <a
-                href="https://www.youtube.com/@APEXOCEANDIVERS"
+                href="https://www.youtube.com/@MARINELENS-AI"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/40 flex items-center justify-center text-slate-300 hover:text-red-400 transition-all"
@@ -108,7 +106,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
           {/* Col 2: Top Tours */}
           <div className="space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-wider text-cyan-400">
-              Top Baja Tours
+              Explore Marine Intelligence
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
@@ -117,7 +115,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
                   onClick={() => onOpenBooking('Open Ocean Safari')}
                   className="hover:text-cyan-300 transition-colors"
                 >
-                  Open Ocean Safari
+                  Ocean Monitoring Dashboard
                 </a>
               </li>
               <li>
@@ -126,7 +124,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
                   onClick={() => onOpenBooking('Scuba Diving in Cabo Pulmo')}
                   className="hover:text-cyan-300 transition-colors"
                 >
-                  Scuba Diving in Cabo Pulmo
+                  Marine Heatwave Detection
                 </a>
               </li>
               <li>
@@ -135,7 +133,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
                   onClick={() => onOpenBooking('Mobula Migration & Cetaceans')}
                   className="hover:text-cyan-300 transition-colors"
                 >
-                  Mobula Migration &amp; Cetaceans
+                  SST &amp; Anomaly Analysis
                 </a>
               </li>
               <li>
@@ -144,7 +142,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
                   onClick={() => onOpenBooking('Shark Snorkeling Tour (Cage-Free)')}
                   className="hover:text-cyan-300 transition-colors"
                 >
-                  Shark Snorkeling Tour
+                  Historical Ocean Trends
                 </a>
               </li>
               <li>
@@ -153,7 +151,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
                   onClick={() => onOpenBooking('Whale Watching Encounter')}
                   className="hover:text-cyan-300 transition-colors"
                 >
-                  Whale Watching
+                  Experimental Heatwave Forecasts
                 </a>
               </li>
             </ul>
@@ -162,27 +160,27 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
           {/* Col 3: Expeditions & Program */}
           <div className="space-y-3">
             <h4 className="text-xs font-mono uppercase tracking-wider text-cyan-400">
-              Expeditions &amp; Blue
+              Ocean &amp; Intelligence
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <a href="#sardine-run" className="hover:text-cyan-300 transition-colors">
-                  Mexican Sardine Run
+                  Marine Heatwave Events
                 </a>
               </li>
               <li>
                 <a href="#tours" className="hover:text-cyan-300 transition-colors">
-                  Mobulas &amp; Cetaceans
+                  Regional &amp; Ocean Analysis
                 </a>
               </li>
               <li>
                 <a href="#conservation" className="hover:text-cyan-300 transition-colors">
-                  Program Blue Conservation
+                  Marine Ecosystem Indicators
                 </a>
               </li>
               <li>
                 <a href="#why-baja" className="hover:text-cyan-300 transition-colors">
-                  Why Baja Marine Life
+                  About MarineLens AI
                 </a>
               </li>
               <li>
@@ -211,22 +209,22 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
                   rel="noopener noreferrer"
                   className="hover:text-cyan-300 transition-colors"
                 >
-                  Dock C, Marina Del Rey, Cabo San Lucas Marina, B.C.S, México.
+                  Ocean Science • Marine Heatwave Monitoring • Environmental Intelligence
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-cyan-400 shrink-0" />
-                <a href="tel:+526242672351" className="hover:text-cyan-300 transition-colors">
-                  +52 624 267 2351
+                <a href="tel:+917879957988" className="hover:text-cyan-300 transition-colors">
+                  +91 9770704470
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
                 <a
-                  href="mailto:info@apexoceandivers.com"
+                  href="mailto:info@marinelens-ai.com"
                   className="hover:text-cyan-300 transition-colors"
                 >
-                  info@apexoceandivers.com
+                  info@marinelens-ai
                 </a>
               </li>
             </ul>
@@ -241,10 +239,10 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
 
           <div className="flex items-center gap-6">
             <a href="#conservation" className="hover:text-cyan-300 transition-colors">
-              Program Blue
+              MarineLens AI
             </a>
             <a href="#why-baja" className="hover:text-cyan-300 transition-colors">
-              Conservation Ethics
+              Data Sources & Methodology
             </a>
             <button
               onClick={scrollToTop}
