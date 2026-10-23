@@ -46,10 +46,10 @@ export function ApexHero({ onOpenBooking }: ApexHeroProps) {
           <div>
             <div className="flex items-center gap-1 text-[#00C2D1] text-[10px] font-bold uppercase tracking-wider">
               <Award className="w-3.5 h-3.5" />
-              <span>Top Rated In Cabo</span>
+              <span>Ocean Intelligence</span>
             </div>
-            <div className="text-xs font-semibold text-white">Travelers&apos; Choice 2025</div>
-            <div className="text-[11px] text-slate-300">#1 Ethical Pelagic Safaris</div>
+            <div className="text-xs font-semibold text-white">MarineLens&apos; AI Platform</div>
+            <div className="text-[11px] text-slate-300">Marine Heatwave Monitoring</div>
           </div>
         </div>
       </div>
@@ -64,20 +64,20 @@ export function ApexHero({ onOpenBooking }: ApexHeroProps) {
         {/* Pill Badge */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-medium mb-6 shadow-lg shadow-cyan-500/10">
           <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
-          <span>Baja California Sur • Certified Ethical Ocean Encounters</span>
+          <span>MARINE HEATWAVE MONITORING • OCEAN DATA INTELLIGENCE</span>
         </div>
 
         {/* Main Title */}
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-6 max-w-4xl drop-shadow-lg">
           MarineLens - AI <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-[#00C2D1] ocean-glow-text">
-            Inner Ocean Explorer
+            Changing Oceans
           </span>
         </h1>
 
         {/* Subtitle */}
         <p className="text-base sm:text-xl text-slate-200 max-w-2xl font-light mb-10 leading-relaxed drop-shadow">
-          Open ocean Safaris and Shark Diving prioritizing ethical encounters and safety guided by certified Experts.
+          Monitor sea surface temperatures, explore marine heatwave events, analyze historical ocean trends, and investigate experimental forecasts with MarineLens AI.
         </p>
 
         {/* Action Buttons */}
@@ -87,7 +87,7 @@ export function ApexHero({ onOpenBooking }: ApexHeroProps) {
             className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-[#00C2D1] via-[#0284c7] to-[#00C2D1] bg-[length:200%_auto] hover:bg-right transition-all duration-500 text-[#071521] font-extrabold text-sm uppercase tracking-wider shadow-xl shadow-cyan-500/25 flex items-center justify-center gap-2 cursor-pointer"
           >
             <Compass className="w-4 h-4 text-[#071521]" />
-            <span>Begin The Thrill</span>
+            <span>Explore Dashboard</span>
           </button>
 
           <a
@@ -95,7 +95,7 @@ export function ApexHero({ onOpenBooking }: ApexHeroProps) {
             className="w-full sm:w-auto px-7 py-4 rounded-xl bg-[#0B2239]/90 hover:bg-[#123B56] border border-cyan-500/30 hover:border-cyan-400 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 backdrop-blur-sm cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-cyan-300" />
-            <span>Discover Top Tours</span>
+            <span>Explore Ocean Data</span>
           </a>
 
           <Link
@@ -110,21 +110,21 @@ export function ApexHero({ onOpenBooking }: ApexHeroProps) {
         {/* Quick Highlights Strip */}
         <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-4xl text-left">
           <div className="p-3.5 rounded-xl bg-[#071b2d]/70 backdrop-blur-md border border-white/5">
-            <div className="text-xl sm:text-2xl font-bold text-cyan-400">100%</div>
-            <div className="text-xs text-slate-300 font-medium">Ethical Encounters</div>
-            <div className="text-[10px] text-slate-400">Zero chumming near swimmers</div>
+            <div className="text-xl sm:text-2xl font-bold text-cyan-400">SST</div>
+            <div className="text-xs text-slate-300 font-medium">Sea Surface Temperature</div>
+            <div className="text-[10px] text-slate-400">Track Temperature Patterns</div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#071b2d]/70 backdrop-blur-md border border-white/5">
-            <div className="text-xl sm:text-2xl font-bold text-white">Max 6</div>
-            <div className="text-xs text-slate-300 font-medium">Divers Per Boat</div>
-            <div className="text-[10px] text-slate-400">Intimate, private atmosphere</div>
+            <div className="text-xl sm:text-2xl font-bold text-white">MHW</div>
+            <div className="text-xs text-slate-300 font-medium">Marine Heatwave Events</div>
+            <div className="text-[10px] text-slate-400">Explore Regional Events</div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#071b2d]/70 backdrop-blur-md border border-white/5">
-            <div className="text-xl sm:text-2xl font-bold text-cyan-400">AIDA 4</div>
-            <div className="text-xs text-slate-300 font-medium">Master Freedivers</div>
-            <div className="text-[10px] text-slate-400">Certified marine biologists</div>
+            <div className="text-xl sm:text-2xl font-bold text-cyan-400">Historical</div>
+            <div className="text-xs text-slate-300 font-medium">Ocean Trends</div>
+            <div className="text-[10px] text-slate-400">Analyze Historical Trends</div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#071b2d]/70 backdrop-blur-md border border-white/5">
@@ -140,7 +140,7 @@ export function ApexHero({ onOpenBooking }: ApexHeroProps) {
           className="mt-12 text-slate-400 hover:text-cyan-300 transition-colors flex flex-col items-center gap-1"
           aria-label="Scroll down to features"
         >
-          <span className="text-[10px] uppercase tracking-widest font-mono">Explore Expeditions</span>
+          <span className="text-[10px] uppercase tracking-widest font-mono">Explore Marine Insights</span>
           <ChevronDown className="w-4 h-4 animate-bounce text-cyan-400" />
         </a>
       </div>
