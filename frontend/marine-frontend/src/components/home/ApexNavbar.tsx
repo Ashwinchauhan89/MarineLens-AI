@@ -40,23 +40,23 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1.5 text-cyan-400 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              Dock C, Marina Del Rey, Cabo San Lucas Marina, B.C.S., México
+              MarineLens AI • Ocean Data Intelligence
             </span>
             <span className="text-white/20">|</span>
             <span className="text-slate-400">
-              TripAdvisor Travelers&apos; Choice 2025 • Max 6 Divers Per Boat
+              Marine Heatwave Monitoring&apos; Ocean Data Insights
             </span>
           </div>
 
           <div className="flex items-center gap-4">
             <a
-              href="https://api.whatsapp.com/send?phone=526242672351"
+              href="https://api.whatsapp.com/send?phone=917879957988"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-cyan-300 transition-colors flex items-center gap-1 font-medium"
             >
               <Phone className="w-3 h-3 text-[#25D366]" />
-              <span>+52 624 267 2351</span>
+              <span>+91 9770704470</span>
             </a>
             <span className="text-white/20">|</span>
             <Link
@@ -123,8 +123,8 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                     }}
                     className="block px-4 py-2 hover:bg-white/5 hover:text-cyan-300 transition-colors"
                   >
-                    <div className="font-semibold text-white text-xs">Whale Watching</div>
-                    <div className="text-[11px] text-slate-400">Humpbacks & acoustics</div>
+                    <div className="font-semibold text-white text-xs">Marine Heatwave Events</div>
+                    <div className="text-[11px] text-slate-400">Event Detection & Analysis</div>
                   </a>
                   <a
                     href="#tours"
@@ -134,8 +134,8 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                     }}
                     className="block px-4 py-2 hover:bg-white/5 hover:text-cyan-300 transition-colors"
                   >
-                    <div className="font-semibold text-white text-xs">Shark Snorkeling Tour</div>
-                    <div className="text-[11px] text-slate-400">Cage-free ethical pelagic swim</div>
+                    <div className="font-semibold text-white text-xs">SST Anomaly Monitoring</div>
+                    <div className="text-[11px] text-slate-400">Sea Surface Temperature Anomalies</div>
                   </a>
                   <a
                     href="#tours"
@@ -145,8 +145,8 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                     }}
                     className="block px-4 py-2 hover:bg-white/5 hover:text-cyan-300 transition-colors"
                   >
-                    <div className="font-semibold text-white text-xs">Mobula Migration</div>
-                    <div className="text-[11px] text-slate-400">Airborne leaping rays</div>
+                    <div className="font-semibold text-white text-xs">Regional Ocean Trends</div>
+                    <div className="text-[11px] text-slate-400">Regional Temperature Patterns</div>
                   </a>
                   <a
                     href="#tours"
@@ -156,8 +156,8 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                     }}
                     className="block px-4 py-2 hover:bg-white/5 hover:text-cyan-300 transition-colors"
                   >
-                    <div className="font-semibold text-white text-xs">Scuba in Cabo Pulmo</div>
-                    <div className="text-[11px] text-slate-400">UNESCO World Heritage Reef</div>
+                    <div className="font-semibold text-white text-xs">Historical Ocean Trends</div>
+                    <div className="text-[11px] text-slate-400">Historical SST & Climatology</div>
                   </a>
                   <div className="border-t border-white/5 mt-1 pt-1">
                     <a
@@ -165,7 +165,7 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                       onClick={() => setToursDropdownOpen(false)}
                       className="block px-4 py-1.5 text-[11px] text-cyan-400 font-semibold hover:underline"
                     >
-                      View All Baja Tours →
+                      Explore All Ocean Insights →
                     </a>
                   </div>
                 </div>
@@ -183,7 +183,7 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                 onClick={() => setExpeditionsDropdownOpen(!expeditionsDropdownOpen)}
                 className="flex items-center gap-1 hover:text-cyan-300 transition-colors py-2 cursor-pointer"
               >
-                <span>Expeditions</span>
+                <span>Ocean Intelligence</span>
                 <ChevronDown className="w-3.5 h-3.5 opacity-70" />
               </button>
 
@@ -195,33 +195,33 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                     className="block px-4 py-2 hover:bg-white/5 hover:text-cyan-300 transition-colors"
                   >
                     <div className="font-semibold text-white text-xs flex items-center gap-1.5">
-                      <span>Extreme Sardine Run</span>
+                      <span>Marine Heatwave Detection</span>
                       <span className="px-1.5 py-0.5 rounded text-[9px] bg-amber-500/20 text-amber-300 font-mono">
-                        Signature
+                        Featured Insights
                       </span>
                     </div>
-                    <div className="text-[11px] text-slate-400">5-Night all inclusive Magdalena Bay</div>
+                    <div className="text-[11px] text-slate-400">Explore Ocean Data & Trends</div>
                   </a>
                   <a
                     href="#tours"
                     onClick={() => setExpeditionsDropdownOpen(false)}
                     className="block px-4 py-2 hover:bg-white/5 hover:text-cyan-300 transition-colors"
                   >
-                    <div className="font-semibold text-white text-xs">Mobulas & Cetaceans</div>
-                    <div className="text-[11px] text-slate-400">Sea of Cortez multi-day safari</div>
+                    <div className="font-semibold text-white text-xs">Marine Heatwave Analysisns</div>
+                    <div className="text-[11px] text-slate-400">MarinRegional Ocean Monitoringe Heatwave Analysis</div>
                   </a>
                 </div>
               )}
             </div>
 
             <a href="#conservation" className="hover:text-cyan-300 transition-colors">
-              Program Blue
+              MarineLens AI
             </a>
             <a href="#why-baja" className="hover:text-cyan-300 transition-colors">
-              Why Baja
+              Explore Marine Insights
             </a>
             <a href="#team" className="hover:text-cyan-300 transition-colors">
-              About Us
+              About MarineLens AI
             </a>
 
             {/* MarineLens AI Link with pulse */}
@@ -273,7 +273,7 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
             </Show>
 
             <a
-              href="https://api.whatsapp.com/send?phone=526242672351"
+              href="https://api.whatsapp.com/send?phone=917879957988"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors"
@@ -286,7 +286,7 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
               onClick={() => onOpenBooking()}
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#00C2D1] to-[#0284c7] hover:from-[#39d5c8] hover:to-[#0284c7] text-[#071521] text-xs font-bold tracking-wide uppercase shadow-lg shadow-cyan-500/20 transition-all cursor-pointer"
             >
-              Book Now
+              Explore Dashboard
             </button>
           </div>
 
@@ -296,7 +296,7 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
               onClick={() => onOpenBooking()}
               className="px-3 py-1.5 rounded-lg bg-[#00C2D1] text-[#071521] text-xs font-bold uppercase tracking-wider"
             >
-              Book
+              Dashboard
             </button>
 
             <button
@@ -319,16 +319,16 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 hover:text-cyan-300"
               >
-                Top Baja Tours
+                Ocean Monitoring
               </a>
               <a
                 href="#sardine-run"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 hover:text-cyan-300 flex items-center justify-between"
               >
-                <span>Extreme Sardine Run Expedition</span>
+                <span>Marine Heatwave Detection</span>
                 <span className="text-[10px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">
-                  All-Inclusive
+                  Regional Ocean Analysis
                 </span>
               </a>
               <a
@@ -336,28 +336,28 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 hover:text-cyan-300"
               >
-                Program Blue (Conservation)
+                Marine Ecosystem Indicators
               </a>
               <a
                 href="#why-baja"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 hover:text-cyan-300"
               >
-                Why Baja & Species
+                Historical Ocean Trends
               </a>
               <a
                 href="#team"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 hover:text-cyan-300"
               >
-                About Our Expert Guides
+                Data Sources & Methodology
               </a>
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-1 hover:text-cyan-300"
               >
-                Contact & Marina Location
+                Contact & Data Sources
               </a>
 
               {/* Auth links for mobile */}
@@ -382,7 +382,7 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                 </Show>
                 <Show when="signed-in">
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#0B2239] border border-white/10">
-                    <span className="text-xs text-slate-300">Account Session</span>
+                    <span className="text-xs text-slate-300">Account & Dashboard Access</span>
                     <UserButton
                       appearance={{
                         elements: {
@@ -418,16 +418,16 @@ export function ApexNavbar({ onOpenBooking }: ApexNavbarProps) {
                   }}
                   className="w-full py-3 rounded-xl bg-[#00C2D1] text-[#071521] font-bold text-xs uppercase tracking-wider text-center"
                 >
-                  Book Your Adventure
+                  Explore MarineLens AI
                 </button>
                 <a
-                  href="https://api.whatsapp.com/send?phone=526242672351"
+                  href="https://api.whatsapp.com/send?phone=917879957988"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full py-2.5 rounded-xl bg-white/5 border border-white/10 text-white font-semibold text-xs flex items-center justify-center gap-2"
                 >
                   <Phone className="w-4 h-4 text-[#25D366]" />
-                  <span>WhatsApp: +52 624 267 2351</span>
+                  <span>WhatsApp: +91 7879957988</span>
                 </a>
               </div>
             </div>
