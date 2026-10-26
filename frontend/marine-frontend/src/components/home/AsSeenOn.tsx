@@ -1,70 +1,99 @@
 'use client';
 
-import React from 'react';
+import Link from 'next/link';
+import {
+  Waves,
+  Thermometer,
+  Activity,
+  History,
+  ArrowUpRight,
+} from 'lucide-react';
+
+const features = [
+  {
+    title: 'Ocean Monitoring',
+    description:
+      'Explore ocean conditions and sea surface temperature patterns.',
+    href: '/monitor',
+    icon: Waves,
+  },
+  {
+    title: 'Heatwave Detection',
+    description:
+      'Investigate marine heatwave events and their regional patterns.',
+    href: '/detection',
+    icon: Thermometer,
+  },
+  {
+    title: 'SST Anomaly Analysis',
+    description:
+      'Explore temperature anomalies and changes in ocean conditions.',
+    href: '/indicators',
+    icon: Activity,
+  },
+  {
+    title: 'Historical Ocean Trends',
+    description:
+      'Review historical observations and investigate long-term patterns.',
+    href: '/historical',
+    icon: History,
+  },
+];
 
 export function AsSeenOn() {
-  const partners = [
-    {
-      name: 'Discovery Shark Week',
-      img: 'https://apexoceandivers.com/wp-content/uploads/2026/07/6973d14d384e0754d5ae84b0_6972c29120e730fa66918b87_sharkweek-id-00-master-v-e1783924672530.webp',
-      alt: 'Shark Week',
-    },
-    {
-      name: 'EXA FM 91.3',
-      img: 'https://apexoceandivers.com/wp-content/uploads/2026/07/XHPT_EXA_91.3.webp',
-      alt: 'EXA FM Radio',
-    },
-    {
-      name: 'RTL Television',
-      img: 'https://apexoceandivers.com/wp-content/uploads/2026/07/RTL_logo.svg.webp',
-      alt: 'RTL Media',
-    },
-    {
-      name: 'Visit Los Cabos',
-      img: 'https://apexoceandivers.com/wp-content/uploads/2026/09/logo.svg',
-      alt: 'Visit Los Cabos Tourism',
-      link: 'https://www.visitloscabos.travel/blog/post/an-ocean-safari-in-the-untamed-waters-off-los-cabos/',
-    },
-  ];
-
   return (
-    <section id="as-seen-on" className="py-12 bg-[#02121E] border-y border-white/5 relative z-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="text-center mb-6">
-          <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-cyan-400">
-            Featured In World Media
+    <section
+      id="as-seen-on"
+      className="relative border-y border-white/5 bg-[#02121E] py-16 sm:py-20"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mb-10 text-center">
+          <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-400">
+            MarineLens AI Platform
           </span>
-          <h2 className="text-lg font-bold text-white tracking-wide mt-1">As Seen On</h2>
+
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Explore Marine Intelligence
+          </h2>
+
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
+            Discover tools for ocean monitoring, marine heatwave detection,
+            sea surface temperature analysis, and historical ocean trends.
+          </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center opacity-85 hover:opacity-100 transition-opacity">
-          {partners.map((p, idx) => (
-            <div
-              key={idx}
-              className="flex items-center justify-center p-3 h-20 w-full max-w-[200px] rounded-xl bg-white/[0.02] hover:bg-white/[0.06] border border-white/5 hover:border-cyan-500/30 transition-all group"
-            >
-              {p.link ? (
-                <a
-                  href={p.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full h-full flex items-center justify-center"
-                >
-                  <img
-                    src={p.img}
-                    alt={p.alt}
-                    className="max-h-12 max-w-[150px] object-contain filter grayscale group-hover:grayscale-0 brightness-125 transition-all duration-300"
-                  />
-                </a>
-              ) : (
-                <img
-                  src={p.img}
-                  alt={p.alt}
-                  className="max-h-12 max-w-[150px] object-contain filter grayscale group-hover:grayscale-0 brightness-125 transition-all duration-300"
-                />
-              )}
-            </div>
-          ))}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map((feature) => {
+            const Icon = feature.icon;
+
+            return (
+              <Link
+                key={feature.title}
+                href={feature.href}
+                className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:bg-cyan-950/30"
+              >
+                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/20 bg-cyan-500/10 text-cyan-400 transition-colors group-hover:bg-cyan-500/20">
+                  <Icon className="h-5 w-5" />
+                </div>
+
+                <div className="mb-2 flex items-start justify-between gap-2">
+                  <h3 className="text-base font-semibold text-white">
+                    {feature.title}
+                  </h3>
+
+                  <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 transition-colors group-hover:text-cyan-400" />
+                </div>
+
+                <p className="text-sm leading-6 text-slate-400">
+                  {feature.description}
+                </p>
+
+                <span className="mt-5 inline-block text-xs font-semibold text-cyan-400">
+                  Explore feature
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>
