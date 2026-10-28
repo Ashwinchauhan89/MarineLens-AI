@@ -16,16 +16,17 @@ import { BookingModal } from '@/components/home/BookingModal';
 
 export default function HomePage() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
-  const [selectedTourForBooking, setSelectedTourForBooking] = useState<string | undefined>(undefined);
+  const [selectedAnalysis, setSelectedAnalysis] =
+    useState<string | undefined>(undefined);
 
-  const handleOpenBooking = (tourName?: string) => {
-    setSelectedTourForBooking(tourName);
+  const handleOpenBooking = (analysisType?: string) => {
+    setSelectedAnalysis(analysisType);
     setIsBookingOpen(true);
   };
 
   const handleCloseBooking = () => {
     setIsBookingOpen(false);
-    setSelectedTourForBooking(undefined);
+    setSelectedAnalysis(undefined);
   };
 
   return (
@@ -63,11 +64,12 @@ export default function HomePage() {
       {/* Complete Footer with Contact & Location */}
       <ApexFooter onOpenBooking={handleOpenBooking} />
 
-      {/* Interactive Reservation & Inquiry Modal */}
+      {/* MarineLens AI Ocean Analysis Request */}
       <BookingModal
+        key={`${isBookingOpen}-${selectedAnalysis ?? 'general'}`}
         isOpen={isBookingOpen}
         onClose={handleCloseBooking}
-        defaultTour={selectedTourForBooking}
+        defaultAnalysis={selectedAnalysis}
       />
     </div>
   );
