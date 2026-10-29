@@ -112,7 +112,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
               <li>
                 <a
                   href="#tours"
-                  onClick={() => onOpenBooking('Open Ocean Safari')}
+                  onClick={() => onOpenBooking('Ocean Monitoring')}
                   className="hover:text-cyan-300 transition-colors"
                 >
                   Ocean Monitoring Dashboard
@@ -121,7 +121,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
               <li>
                 <a
                   href="#tours"
-                  onClick={() => onOpenBooking('Scuba Diving in Cabo Pulmo')}
+                  onClick={() => onOpenBooking('Marine Heatwave Detection')}
                   className="hover:text-cyan-300 transition-colors"
                 >
                   Marine Heatwave Detection
@@ -130,7 +130,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
               <li>
                 <a
                   href="#tours"
-                  onClick={() => onOpenBooking('Mobula Migration & Cetaceans')}
+                  onClick={() => onOpenBooking('SST Anomaly Analysis')}
                   className="hover:text-cyan-300 transition-colors"
                 >
                   SST &amp; Anomaly Analysis
@@ -139,7 +139,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
               <li>
                 <a
                   href="#tours"
-                  onClick={() => onOpenBooking('Shark Snorkeling Tour (Cage-Free)')}
+                  onClick={() => onOpenBooking('Historical Ocean Trends')}
                   className="hover:text-cyan-300 transition-colors"
                 >
                   Historical Ocean Trends
@@ -148,7 +148,7 @@ export function ApexFooter({ onOpenBooking }: ApexFooterProps) {
               <li>
                 <a
                   href="#tours"
-                  onClick={() => onOpenBooking('Whale Watching Encounter')}
+                  onClick={() => onOpenBooking('Experimental Heatwave Forecasts')}
                   className="hover:text-cyan-300 transition-colors"
                 >
                   Experimental Heatwave Forecasts
