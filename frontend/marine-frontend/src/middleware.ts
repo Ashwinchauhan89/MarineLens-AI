@@ -1,8 +1,6 @@
+
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
-// Explicitly match ONLY the home page ('/'), sign-in, and sign-up routes as public.
-// All other application routes (including /overview, /monitor, /detection, /forecast,
-// /historical, /indicators, /reports, /data-sources, /settings, and API routes) are protected.
 const isPublicRoute = createRouteMatcher([
   '/',
   '/sign-in(.*)',
@@ -10,6 +8,17 @@ const isPublicRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
+  const pathname = req.nextUrl.pathname;
+
+  // Public media must never require Clerk authentication.
+  if (
+    pathname.startsWith('/videos/') ||
+    pathname.startsWith('/images/')
+  ) {
+    return;
+  }
+
+  // Preserve the existing application authentication policy.
   if (!isPublicRoute(req)) {
     await auth.protect();
   }
@@ -17,9 +26,11 @@ export default clerkMiddleware(async (auth, req) => {
 
 export const config = {
   matcher: [
-    // Skip Next.js internals and all static files, unless found in search params
-    '/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',
-    // Always run for API routes
+    // Exclude Next.js internals and public media directories.
+    // Also exclude common static asset extensions, including video.
+    '/((?!_next|videos/|images/|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|mp4|webm|mov|m4v|ogv)).*)',
+
+    // Preserve middleware execution for API routes.
     '/(api|trpc)(.*)',
   ],
 };
