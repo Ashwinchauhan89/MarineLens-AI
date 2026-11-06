@@ -1,0 +1,25 @@
+# MarineLens AI — Python dependencies for data analysis and ML notebooks
+
+# Jupyter environment
+jupyterlab
+ipykernel
+
+# Scientific computing and data handling
+numpy
+pandas
+xarray
+netCDF4
+h5netcdf
+scipy
+
+# Data visualization
+matplotlib
+seaborn
+plotly
+
+# Machine learning and model persistence
+scikit-learn
+joblib
+
+# Optional: install only if you use interactive geographic maps in notebooks
+# cartopy
