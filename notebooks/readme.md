@@ -19,7 +19,14 @@ Run these starter notebooks in numerical order. They are scaffolding and have no
 python -m venv .venv
 # Windows PowerShell: .venv\\Scripts\\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
-pip install -r requirements-notebooks.txt
+
+
+.venv\\Scripts\\activate.bat
+
+
+pip install -r requirements.txt
+
+
 jupyter lab
 ```
 
