@@ -1,0 +1,2 @@
+"""MarineLens AI application package."""
+

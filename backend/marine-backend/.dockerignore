@@ -1,0 +1,15 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.coverage
+htmlcov
+marinelens.db
+generated_reports/*
+models_store/*.joblib
+.env
+.git
+.gitignore
+
