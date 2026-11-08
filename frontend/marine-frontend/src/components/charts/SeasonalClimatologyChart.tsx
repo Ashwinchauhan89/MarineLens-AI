@@ -31,6 +31,10 @@ export function SeasonalClimatologyChart({ data }: SeasonalClimatologyChartProps
         </CardDescription>
       </CardHeader>
 
+
+
+
+
       <CardContent className="pt-2 pb-2">
         <div className="h-[220px] w-full">
           <ResponsiveContainer width="100%" height="100%">
