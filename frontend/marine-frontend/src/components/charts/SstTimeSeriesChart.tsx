@@ -38,6 +38,10 @@ export function SstTimeSeriesChart({
     mhwLowerBase: d.threshold90,
   }));
 
+
+
+
+  
   // Min and max Y values for auto-scaling
   const minSst = Math.min(...filteredData.map(d => Math.min(d.sst, d.climatology))) - 0.5;
   const maxSst = Math.max(...filteredData.map(d => Math.max(d.sst, d.threshold90))) + 0.6;
