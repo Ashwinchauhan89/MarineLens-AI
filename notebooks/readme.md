@@ -1,81 +1,114 @@
 # MarineLens AI --- Jupyter Notebooks
 
-This directory contains the notebook-based workflow for exploring NOAA
-OISST sea-surface-temperature (SST) data, preparing regional datasets,
-analyzing SST patterns, calculating climatology, detecting marine
-heatwaves, and developing forecasting models.
+This directory contains the research and development notebooks for
+**MarineLens AI**, a platform for Sea Surface Temperature (SST)
+analysis, marine heatwave research, and SST forecasting.
 
-The notebooks support the MarineLens AI research and development
-workflow, with a focus on the Arabian Sea, Bay of Bengal, and wider
-North Indian Ocean.
+The workflow uses NOAA OISST v2.1 daily SST data and focuses on the
+**Arabian Sea**, **Bay of Bengal**, and wider **North Indian Ocean**.
 
-> **Important:** These notebooks are a development workflow, not
-> evidence of validated scientific results. Use actual source data,
-> record dataset periods and processing choices, and never present
-> illustrative or synthetic values as observations or model predictions.
+> **Research integrity:** These notebooks are an experimental workflow.
+> Record the source data, date range, preprocessing decisions, and model
+> configuration for every experiment. Do not present illustrative
+> values, synthetic test data, or unvalidated model outputs as real
+> ocean observations or reliable forecasts.
+
+------------------------------------------------------------------------
+
+## Table of contents
+
+-   [Notebook workflow](#1-notebook-workflow)
+-   [Requirements](#2-requirements)
+-   [Environment setup](#3-environment-setup)
+-   [Dataset](#4-dataset)
+-   [Project and data structure](#5-project-and-data-structure)
+-   [Study regions](#6-study-regions)
+-   [How to run the notebooks](#7-how-to-run-the-notebooks)
+-   [Analysis methodology](#8-analysis-methodology)
+-   [Forecasting and model
+    evaluation](#9-forecasting-and-model-evaluation)
+-   [Reproducibility and best
+    practices](#10-reproducibility-and-best-practices)
+-   [Troubleshooting](#11-troubleshooting)
+-   [References](#12-references)
 
 ## 1. Notebook workflow
 
-Run notebooks in sequence because later stages may depend on earlier
-outputs and decisions.
+Run the notebooks in sequence. Each notebook should have a clear
+objective, documented inputs, and reproducible outputs.
 
-  --------------------------------------------------------------------------
-  Notebook                               Purpose
-  -------------------------------------- -----------------------------------
-  `01_data_exploration.ipynb`            Inspect NetCDF files, dimensions,
-                                         coordinates, variables, units, time
-                                         coverage, and missing values.
+  ------------------------------------------------------------------------------------------
+                            \# Notebook                               Purpose
+  ---------------------------- -------------------------------------- ----------------------
+                            01 `01_data_exploration.ipynb`            Inspect NetCDF files,
+                                                                      dimensions,
+                                                                      coordinates,
+                                                                      variables, units, time
+                                                                      coverage, and missing
+                                                                      values.
 
-  `02_sst_preprocessing.ipynb`           Validate and preprocess SST data,
-                                         handle missing values, and extract
-                                         study regions.
+                            02 `02_sst_preprocessing.ipynb`           Validate and
+                                                                      preprocess SST data,
+                                                                      handle missing values,
+                                                                      and extract the study
+                                                                      regions.
 
-  `03_exploratory_data_analysis.ipynb`   Explore SST distributions,
-                                         descriptive statistics, temporal
-                                         patterns, and regional differences.
+                            03 `03_exploratory_data_analysis.ipynb`   Explore SST
+                                                                      distributions,
+                                                                      descriptive
+                                                                      statistics, temporal
+                                                                      patterns, and regional
+                                                                      differences.
 
-  `04_sst_visualization.ipynb`           Create plots and visual summaries
-                                         of SST observations and trends.
+                            04 `04_sst_visualization.ipynb`           Create visual
+                                                                      summaries of SST
+                                                                      observations, spatial
+                                                                      patterns, and trends.
 
-  `05_sst_climatology.ipynb`             Develop historical SST climatology
-                                         and percentile-threshold
-                                         calculations.
+                            05 `05_sst_climatology.ipynb`             Develop historical SST
+                                                                      climatology and
+                                                                      percentile-threshold
+                                                                      calculations.
 
-  `06_marine_heatwave_analysis.ipynb`    Analyze candidate marine heatwave
-                                         events using documented detection
-                                         settings.
+                            06 `06_marine_heatwave_analysis.ipynb`    Analyze marine
+                                                                      heatwave events using
+                                                                      documented detection
+                                                                      settings.
 
-  `07_feature_engineering.ipynb`         Prepare time-aware and spatial
-                                         features for forecasting
-                                         experiments.
+                            07 `07_feature_engineering.ipynb`         Prepare time-aware and
+                                                                      spatial features for
+                                                                      forecasting
+                                                                      experiments.
 
-  `08_model_training_evaluation.ipynb`   Train baseline forecasting models
-                                         and evaluate predictions on
-                                         chronological holdout data.
-  --------------------------------------------------------------------------
+                            08 `08_model_training_evaluation.ipynb`   Train baseline
+                                                                      forecasting models and
+                                                                      evaluate predictions
+                                                                      on chronological
+                                                                      holdout data.
+  ------------------------------------------------------------------------------------------
 
-Update this table if the actual notebook filenames differ.
+If notebook filenames change, update this table to match the repository.
 
 ## 2. Requirements
 
--   Python 3.11+ (or a compatible version supported by the installed
-    packages)
+-   Python 3.11 or a compatible version supported by the installed
+    dependencies
 -   JupyterLab or Jupyter Notebook
 -   NOAA OISST v2.1 daily SST data in NetCDF format
--   Sufficient disk space for raw and processed data
+-   Sufficient disk space for raw and processed datasets
 
-Notebook dependencies are listed in
+Notebook-specific dependencies are listed in
 [`requirements-notebooks.txt`](requirements-notebooks.txt).
 
-## 3. Set up an isolated notebook environment
+## 3. Environment setup
 
-Create the virtual environment inside this directory so notebook
-dependencies remain separate from backend and other project
-environments.
+Create a dedicated virtual environment inside the `notebooks/`
+directory. This keeps notebook dependencies isolated from the backend
+and other project environments.
 
 ### Windows PowerShell
 
-Run from the repository root:
+Run these commands from the repository root:
 
 ``` powershell
 cd notebooks
@@ -85,6 +118,10 @@ python -m pip install --upgrade pip
 pip install -r requirements-notebooks.txt
 python -m ipykernel install --user --name marinelens-notebooks --display-name "MarineLens AI Notebooks"
 ```
+
+If PowerShell blocks environment activation, use the appropriate
+execution-policy setting for your machine or activate the environment
+through the VS Code interpreter selector.
 
 ### macOS / Linux
 
@@ -99,38 +136,63 @@ pip install -r requirements-notebooks.txt
 python -m ipykernel install --user --name marinelens-notebooks --display-name "MarineLens AI Notebooks"
 ```
 
-Start Jupyter:
+### Launch Jupyter
 
 ``` bash
 jupyter lab
 ```
 
-Select the **MarineLens AI Notebooks** kernel in each notebook. To leave
-the environment, run `deactivate`.
+In Jupyter or VS Code, select the **MarineLens AI Notebooks** kernel.
 
-## 4. Dataset source and organization
+To leave the virtual environment:
 
-### Primary dataset: NOAA OISST v2.1
+``` bash
+deactivate
+```
 
--   Product information:
+## 4. Dataset
+
+### Primary source: NOAA OISST v2.1
+
+MarineLens AI uses NOAA's Optimum Interpolation Sea Surface Temperature
+(OISST) v2.1 as its primary SST data source.
+
+-   **Product information:**
     https://www.ncei.noaa.gov/products/optimum-interpolation-sst
--   Daily AVHRR NetCDF directory:
+-   **Daily AVHRR NetCDF files:**
     https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/
 
-NOAA OISST v2.1 provides daily, global SST data on a 0.25° grid. Check
-the official product documentation and each file's metadata for exact
-coverage, variables, units, and processing details relevant to your
-download.
+OISST v2.1 provides daily, global SST data on a 0.25° grid. Consult the
+official product documentation and each downloaded file's metadata for
+the exact coverage, variables, units, and processing details.
 
-### Suggested directory layout
+### Download strategy
+
+Do not download the entire historical archive before testing the
+workflow.
+
+1.  Download one daily NetCDF file to verify the download and loading
+    process.
+2.  Test the notebooks on a small date range and a regional subset.
+3.  Confirm the preprocessing and analysis outputs.
+4.  Expand to the historical period required by the climatology and
+    forecasting experiments.
+
+A single daily file is useful for data inspection, but it is **not
+sufficient** to calculate a multi-year climatology, identify historical
+marine heatwave events, or train a meaningful forecasting model.
+
+## 5. Project and data structure
+
+Suggested repository layout:
 
 ``` text
 MarineLens-AI/
 ├── datasets/
-│   ├── raw/             # Original NOAA NetCDF files
-│   └── processed/       # Regional and analysis-ready datasets
+│   ├── raw/                 # Original downloaded NetCDF files
+│   └── processed/           # Regional and analysis-ready datasets
 ├── notebooks/
-│   ├── .venv/
+│   ├── .venv/               # Local notebook environment (do not commit)
 │   ├── requirements-notebooks.txt
 │   ├── README.md
 │   ├── 01_data_exploration.ipynb
@@ -141,130 +203,171 @@ MarineLens-AI/
 │   ├── 06_marine_heatwave_analysis.ipynb
 │   ├── 07_feature_engineering.ipynb
 │   └── 08_model_training_evaluation.ipynb
+├── backend/
+├── frontend/
 └── ...
 ```
 
-Keep large raw datasets out of Git unless the repository has an explicit
-data-storage policy. Add `.venv/` and local data directories to the
-appropriate `.gitignore`.
+Keep original downloaded data unchanged in `datasets/raw/`. Write
+cleaned, subsetted, and analysis-ready data to `datasets/processed/`.
 
-## 5. Study regions
+Do not commit `.venv/`, large NetCDF files, credentials, or generated
+model artifacts unless the repository has an explicit policy for storing
+them. Add appropriate local data paths and `.venv/` to `.gitignore`.
 
-These are initial approximate bounding boxes for regional exploration.
-Confirm coordinate conventions, latitude ordering, and the final
-scientific study-area definition before analysis.
+## 6. Study regions
+
+The following are initial approximate bounding boxes for regional
+exploration. Confirm coordinate conventions, latitude ordering, and the
+final scientific study-area definition before using them in research
+outputs.
 
   Region               Latitude       Longitude
   --------------- ------------- ---------------
   Arabian Sea       5°N to 25°N    50°E to 80°E
   Bay of Bengal     5°N to 25°N   80°E to 100°E
 
-For Xarray slicing, inspect whether latitude coordinates are ascending
-or descending. Reverse the latitude slice when necessary.
+**Xarray note:** Inspect the latitude coordinate order before applying
+`.sel()` with a slice. If latitude is descending, reverse the latitude
+slice bounds.
 
-## 6. Suggested analysis process
+## 7. How to run the notebooks
 
-1.  **Explore:** inspect NetCDF metadata, dimensions, coordinates,
-    variables, units, and time coverage.
-2.  **Preprocess:** validate values, handle missing data transparently,
-    and subset the study regions.
-3.  **Analyze:** calculate descriptive statistics and examine spatial
-    and temporal SST patterns.
-4.  **Visualize:** plot SST time series, distributions, maps, and
-    regional comparisons.
-5.  **Calculate climatology:** define and document a baseline period,
-    day-of-year window, smoothing, and percentile method.
-6.  **Analyze marine heatwaves:** document the detection method, minimum
-    duration, event-joining rule, missing-data policy, and intensity
-    calculations.
-7.  **Engineer features:** create time-aware features without using
-    future information.
-8.  **Train and evaluate:** compare against simple baselines, use
-    chronological splits, and report metrics on held-out data.
+1.  Clone or open the MarineLens AI repository.
+2.  Follow the environment setup instructions in Section 3.
+3.  Download a small sample of NOAA OISST data into `datasets/raw/`.
+4.  Open the `notebooks/` directory in JupyterLab or VS Code.
+5.  Select the **MarineLens AI Notebooks** kernel.
+6.  Run `01_data_exploration.ipynb` first.
+7.  Continue through the notebooks in order, checking outputs before
+    moving to the next stage.
 
-## 7. Marine heatwave methodology
+### Expected workflow outputs
 
-The project may use Hobday et al. (2016) as its scientific reference:
+The exact outputs depend on the code and data available in the
+repository. Typical outputs may include:
+
+-   NetCDF metadata and dataset summaries
+-   Regional SST subsets
+-   SST descriptive statistics and visualizations
+-   Climatology and percentile-threshold arrays
+-   Marine heatwave event tables and statistics
+-   Model-ready feature datasets
+-   Trained model artifacts and evaluation reports
+
+Only describe an output as generated when the corresponding notebook has
+successfully produced it.
+
+## 8. Analysis methodology
+
+### SST exploration and preprocessing
+
+Inspect dataset dimensions, coordinate values, variable metadata, units,
+time coverage, and missing values before analysis. Validate the data and
+document any filtering, conversion, or missing-value treatment.
+
+### Climatology
+
+Before calculating climatology, define and record:
+
+-   Baseline period
+-   Day-of-year grouping method
+-   Percentile calculation window
+-   Smoothing method, if used
+-   Leap-day treatment
+-   Missing-data policy
+
+### Marine heatwave analysis
+
+The project uses Hobday et al. (2016) as a key scientific reference:
 
 Hobday, A. J., et al. (2016). *A hierarchical approach to defining
 marine heatwaves*. Progress in Oceanography.
 https://doi.org/10.1016/j.pocean.2015.12.014
 
-The commonly used definition identifies an event when daily SST exceeds
-a seasonally varying 90th-percentile threshold for at least five
-consecutive days. A reproducible implementation must also specify the
-climatology baseline, percentile calculation window and smoothing,
-leap-day treatment, missing-data policy, event-joining rules, and event
-metrics.
+The commonly used definition identifies a marine heatwave when daily SST
+exceeds a seasonally varying 90th-percentile threshold for at least five
+consecutive days.
 
-Do not describe a prototype as fully compliant with the complete
-methodology until these choices have been implemented, tested, and
-documented.
+A reproducible implementation must also document the climatology
+baseline, percentile window and smoothing, leap-day treatment,
+missing-data policy, event-joining rules, and event metrics. Do not
+claim full methodological compliance until the implementation has been
+checked against the paper and validated with tests.
 
-## 8. Forecasting and model evaluation
+## 9. Forecasting and model evaluation
 
 For SST forecasting experiments:
 
--   Start with a persistence baseline before evaluating more complex
+-   Establish a persistence baseline before evaluating more complex
     models.
--   Use chronological train, validation, and test splits.
--   Fit preprocessing steps using training data only.
--   Ensure lagged features and target timestamps are aligned correctly.
--   Prevent temporal and spatial leakage.
+-   Use chronological training, validation, and test splits.
+-   Fit preprocessing transformations on training data only.
+-   Align lagged features and target timestamps carefully.
+-   Prevent temporal and spatial data leakage.
 -   Evaluate each forecast horizon independently.
--   Report appropriate metrics such as MAE and RMSE; use R² where
-    meaningful.
--   Record the model, features, data period, split dates, and
-    configuration for every experiment.
+-   Report MAE and RMSE; use R² where it is meaningful for the
+    evaluation design.
+-   Record model type, features, data period, split dates, random seed,
+    and configuration.
 
-A notebook result is an experiment, not automatically a production
-forecast. Deploy a model only after checking its performance against
-baselines and on data not used for fitting or model selection.
+A notebook experiment is not automatically a production forecast. Before
+deployment, compare the model against appropriate baselines and evaluate
+it on data that was not used for fitting or model selection. Clearly
+label forecasts as predictions and keep them distinct from observed SST.
 
-## 9. Reproducibility and good practices
+## 10. Reproducibility and best practices
 
 -   Run notebooks from top to bottom after changing code or inputs.
--   Keep raw source data unchanged; write processed outputs to a
-    separate directory.
+-   Keep raw source data unchanged; save processed outputs separately.
 -   Record source URLs, download dates, file names, dataset versions,
     and time coverage.
--   Document units, coordinate reference, missing-value handling, and
+-   Document units, coordinate conventions, missing-value handling, and
     scientific parameters.
 -   Set random seeds where applicable.
--   Avoid committing `.venv/`, large NetCDF files, credentials, or
-    generated artifacts unless explicitly required.
+-   Avoid machine-specific absolute paths.
 -   Use clear plot titles, axis labels, units, legends, and date ranges.
 -   Distinguish observations, derived quantities, synthetic test data,
     and model predictions.
--   Avoid machine-specific absolute paths.
+-   Keep notebook outputs reasonably sized before committing.
+-   Restart the kernel and run all cells to check notebook
+    reproducibility before sharing results.
 
-## 10. Troubleshooting
+## 11. Troubleshooting
 
-**Jupyter cannot find the kernel**
+### Jupyter cannot find the kernel
 
-Activate the notebook environment and run:
+Activate the notebook environment and register the kernel again:
 
 ``` bash
 python -m ipykernel install --user --name marinelens-notebooks --display-name "MarineLens AI Notebooks"
 ```
 
-**NetCDF file cannot be opened**
+### NetCDF file cannot be opened
 
 Check that the file downloaded completely, confirm its format, and
-verify that the required NetCDF backend is installed.
+verify that the required NetCDF backend is installed in the active
+notebook environment.
 
-**Regional subset is empty**
+### Regional subset is empty
 
 Inspect latitude and longitude coordinate values and their ordering.
-Confirm that the selected bounds overlap the dataset.
+Confirm that the selected bounds overlap the dataset and use the correct
+slice direction.
 
-**Notebook runs out of memory**
+### Notebook runs out of memory
 
 Start with a shorter date range or smaller spatial subset. Load only the
-variables and time periods needed, and consider chunked Xarray
-operations for larger datasets.
+variables and time periods needed. For larger datasets, consider chunked
+Xarray operations and an appropriate Dask configuration.
 
-## 11. References
+### Packages appear to install globally
+
+Confirm that the notebook environment is activated before installing
+packages. In Jupyter, check that the selected kernel is **MarineLens AI
+Notebooks**, not the system or backend Python environment.
+
+## 12. References
 
 -   NOAA OISST product:
     https://www.ncei.noaa.gov/products/optimum-interpolation-sst
@@ -278,5 +381,5 @@ operations for larger datasets.
 
 ------------------------------------------------------------------------
 
-**MarineLens AI** --- Notebook workflows for SST data exploration,
-marine heatwave analysis, and forecasting research.
+**MarineLens AI** --- Research notebooks for SST data exploration,
+marine heatwave analysis, and forecasting.
