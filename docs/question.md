@@ -1664,3 +1664,5 @@ flowchart TD
 ---
 
 **MarineLens AI — Turning ocean temperature data into actionable marine intelligence.**
+![alt text](image.png)
+
