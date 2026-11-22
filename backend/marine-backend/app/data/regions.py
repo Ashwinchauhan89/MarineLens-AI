@@ -88,6 +88,20 @@ REGIONS_BY_ID: Dict[str, Dict[str, Any]] = {r["id"]: r for r in OCEAN_REGIONS}
 REGIONS_BY_CODE: Dict[str, Dict[str, Any]] = {r["code"].lower(): r for r in OCEAN_REGIONS}
 
 
+
+
+
+# def get_region_info(region_identifier: str) -> Dict[str, Any]:
+#     """Retrieves region metadata by ID or code, defaulting to NIO."""
+#     clean_id = region_identifier.lower().strip()
+#     if clean_id in REGIONS_BY_ID:
+#         return REGIONS_BY_ID[clean_id]
+#     if clean_id in REGIONS_BY_CODE:
+#         return REGIONS_BY_CODE[clean_id]
+#     return REGIONS_BY_ID["nio"]
+
+
+
 def get_region_info(region_identifier: str) -> Dict[str, Any]:
     """Retrieves region metadata by ID or code, defaulting to NIO."""
     clean_id = region_identifier.lower().strip()
@@ -96,4 +110,3 @@ def get_region_info(region_identifier: str) -> Dict[str, Any]:
     if clean_id in REGIONS_BY_CODE:
         return REGIONS_BY_CODE[clean_id]
     return REGIONS_BY_ID["nio"]
-
