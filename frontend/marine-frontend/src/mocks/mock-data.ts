@@ -50,6 +50,9 @@ export const MOCK_KPI_METRICS: KpiMetrics = {
   },
 };
 
+
+
+
 export const MOCK_MHW_EVENTS: MhwEvent[] = [
   {
     id: 'MHW-2026-AS-04',
