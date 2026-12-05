@@ -1,459 +1,204 @@
 # MarineLens AI
 
-### An AI-Based Marine Heatwave Detection and Forecasting System
+**An AI-Based Marine Heatwave Detection and Forecasting System**
 
-**MarineLens AI** is an AI/ML-powered research platform designed to analyze Sea Surface Temperature (SST), detect Marine Heatwave (MHW) events, investigate historical ocean temperature patterns, and explore experimental short-term forecasts. The project focuses on the Indian Ocean, particularly the Arabian Sea and the Bay of Bengal.
+MarineLens AI is a B.Tech major project for studying marine heatwaves in the northern Indian Ocean, with an initial focus on the **Arabian Sea** and the **Bay of Bengal**. The project combines historical sea surface temperature (SST) analysis, percentile-based event detection, and experimental machine learning forecasts. An interactive dashboard is planned for exploring regional temperatures, detected events, and forecast performance.
 
-The platform combines oceanographic datasets, scientific event-detection methods, machine learning, and interactive geospatial visualization to support marine climate research and data-driven analysis.
-
----
+**Project status — In development.** The sections below describe the planned research workflow and application architecture.
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Problem Statement](#problem-statement)
-- [Objectives](#objectives)
-- [Key Features](#key-features)
-- [Scientific Background](#scientific-background)
+- [Project Scope](#project-scope)
+- [Scientific Method](#scientific-method)
+- [Data Sources](#data-sources)
 - [System Architecture](#system-architecture)
 - [Technology Stack](#technology-stack)
-- [Data Sources](#data-sources)
-- [Project Structure](#project-structure)
-- [Installation and Setup](#installation-and-setup)
-- [Configuration](#configuration)
+- [Repository Structure](#repository-structure)
+- [Local Development](#local-development)
 - [Model Evaluation](#model-evaluation)
-- [Limitations](#limitations)
-- [Future Scope](#future-scope)
+- [Limitations and Future Work](#limitations-and-future-work)
 - [Contributing](#contributing)
+- [Major Project Team](#major-project-team)
 - [References](#references)
 - [License](#license)
 
-## Overview
+## Project Scope
 
-Marine heatwaves are prolonged periods of unusually high sea surface temperatures that can affect marine ecosystems, fisheries, coral reefs, and oceanographic processes.
+A fixed temperature threshold can miss unusual warming in cooler waters or flag routine seasonal warmth in warmer waters. MarineLens AI will use local seasonal thresholds so historical events can be evaluated in their regional and seasonal context.
 
-MarineLens AI aims to provide a unified environment for studying these events through historical temperature analysis, threshold-based detection, experimental forecasting, and interactive visualization.
+| Component | Planned capability |
+| --- | --- |
+| SST analysis | Inspect daily SST and anomalies by location, region, and date. |
+| Heatwave detection | Identify historical events and report their frequency, duration, and intensity. |
+| Experimental forecasting | Compare XGBoost with a persistence baseline at 7-, 14-, and 30-day horizons. |
+| Geospatial dashboard | Present maps, time series, event summaries, and forecast evaluation by basin and horizon. |
 
-The system is designed to support:
+## Scientific Method
 
-- Historical analysis of marine heatwave events.
-- Visualization of SST and SST anomalies.
-- Identification of event duration and intensity.
-- Experimental forecasting of future SST conditions.
-- Geospatial exploration of affected marine regions.
-- Comparison of temperature patterns with selected ecological indicators, where data are available.
-
-The initial geographical focus is the northern Indian Ocean, with particular attention to the Arabian Sea and Bay of Bengal.
-
-## Problem Statement
-
-Marine heatwave analysis requires access to reliable oceanographic observations, scientifically defined event-detection methods, and tools for examining spatial and temporal patterns.
-
-Raw satellite and reanalysis datasets can be difficult to process and interpret without specialized workflows. In addition, forecasting marine heatwaves involves uncertainty arising from ocean dynamics, atmospheric variability, data limitations, and model performance.
-
-MarineLens AI addresses these challenges by proposing an integrated platform for data preprocessing, event detection, historical analysis, experimental forecasting, and interactive presentation of results.
-
-## Objectives
-
-1. Collect and preprocess historical Sea Surface Temperature datasets.
-2. Implement a scientifically established method for detecting marine heatwaves.
-3. Analyze event frequency, duration, and intensity.
-4. Develop and evaluate baseline machine learning models for experimental forecasting.
-5. Visualize ocean temperature patterns using interactive maps and charts.
-6. Support comparative analysis across selected marine regions.
-7. Provide transparent information about data sources, model performance, and uncertainty.
-
-## Key Features
-
-### 1. Sea Surface Temperature Monitoring
-
-- Visualize SST and SST anomaly data.
-- Explore selected ocean regions and historical periods.
-- Display temperature units, timestamps, and data availability.
-
-### 2. Marine Heatwave Detection
-
-- Identify candidate marine heatwave events.
-- Calculate event duration and intensity metrics.
-- Present detected events through timelines, tables, and maps.
-- Support historical event analysis.
-
-### 3. Experimental Forecasting
-
-- Explore short-term SST or SST anomaly forecasts.
-- Compare baseline models with machine learning approaches.
-- Evaluate predictions using appropriate validation metrics.
-- Display forecast uncertainty when supported by the model.
-
-### 4. Historical Analytics
-
-- Analyze annual event frequency.
-- Examine marine heatwave duration and intensity.
-- Compare temporal patterns across selected regions.
-- Visualize historical SST anomalies.
-
-### 5. Interactive Geospatial Dashboard
-
-- Explore the Arabian Sea and Bay of Bengal.
-- Display available temperature and event layers.
-- Inspect selected locations and associated observations.
-- Present charts and summary metrics through a unified interface.
-
-### 6. Data Transparency
-
-- Identify the datasets used in each analysis.
-- Distinguish observed data from demonstration data.
-- Display model limitations and validation information.
-- Support export of analysis results where implemented.
-
-## Scientific Background
-
-### Sea Surface Temperature (SST)
-
-Sea Surface Temperature represents the temperature of the ocean surface. Satellite-derived SST datasets are widely used in oceanographic and climate research.
-
-### Sea Surface Temperature Anomaly
-
-An SST anomaly is the difference between an observed temperature and a corresponding climatological reference value.
-
-\[
-\text{SST Anomaly} = \text{Observed SST} - \text{Climatological SST}
-\]
-
-### Marine Heatwave Definition
-
-Following the widely used definition proposed by Hobday et al. (2016), a marine heatwave is generally identified when daily SST exceeds a seasonally varying 90th-percentile threshold for at least five consecutive days.
-
-Implementation details, including the climatology period, treatment of short gaps, and event-merging rules, should be documented alongside the detection results.
-
-## System Architecture
-
-The proposed system follows a modular architecture.
-
-```text
-Oceanographic Data Sources
-          |
-          v
-Data Ingestion and Validation
-          |
-          v
-Preprocessing and Climatology
-          |
-          v
-SST Time-Series Processing
-          |
-          +----------------------+
-          |                      |
-          v                      v
-MHW Event Detection       Forecasting Models
-          |                      |
-          v                      v
-Historical Metrics        Model Evaluation
-          |                      |
-          +-----------+----------+
-                      |
-                      v
-              FastAPI Backend
-                      |
-                      v
-             Next.js Frontend
-                      |
-                      v
-       Interactive Maps and Analytics
-```
-
-The architecture separates scientific processing from API services and user-interface components to improve maintainability and testing.
-
-## Technology Stack
-
-| Component | Technologies |
-|---|---|
-| Frontend | Next.js, React, TypeScript |
-| Styling | Tailwind CSS, shadcn/ui |
-| Backend | Python, FastAPI |
-| Data Processing | Pandas, NumPy, Xarray |
-| Machine Learning | Scikit-learn, XGBoost |
-| Optional Deep Learning | TensorFlow/Keras, LSTM |
-| Visualization | Plotly, Recharts |
-| Geospatial Mapping | React-Leaflet, OpenStreetMap |
-| Scientific Data | NetCDF, potentially Zarr |
-| Data Sources | NOAA OISST, Copernicus Marine, ERA5 |
-| Version Control | Git, GitHub |
-
-The final stack may vary according to the implementation and available computational resources.
+1. **Prepare observations.** Subset daily gridded SST, check units and timestamps, and retain land masks and missing-data flags. Record region boundaries, source version, valid dates, and processing settings.
+2. **Calculate the seasonal reference.** Estimate the seasonal mean and 90th-percentile threshold from a documented climatology period. Calculate each SST anomaly as the difference between observed SST and the corresponding seasonal mean.
+3. **Detect historical events.** Apply the method described by Hobday et al. [1]. Identify runs in which daily SST exceeds the seasonal 90th-percentile threshold for at least five consecutive days. Document leap-day, missing-data, and short-gap merging rules. Calculate mean, peak, and cumulative intensity relative to the seasonal mean.
+4. **Evaluate forecasts.** Use past observations and calendar features to forecast SST anomalies, with the latest available anomaly as the persistence baseline. A single forecast value can indicate threshold exceedance on its valid date. Estimating event risk requires a forecast trajectory or an explicitly defined event classifier to account for duration.
 
 ## Data Sources
 
-The project may use the following public scientific datasets and platforms.
+| Source | Intended use |
+| --- | --- |
+| [NOAA OISST v2.1][oisst] | Primary dataset for daily gridded SST at 0.25° resolution [2]. |
+| [Copernicus Marine Data Store][copernicus] | Potential supplementary oceanographic products. |
+| [ERA5 reanalysis][era5] | Potential atmospheric predictors [4]. |
+| [NASA Ocean Color][ocean-color] | Potential chlorophyll-a data for exploratory analysis. |
+| [NOAA Coral Reef Watch][coral-reef] | Potential coral thermal-stress indicators. |
 
-| Dataset | Purpose | Official Resource |
-|---|---|---|
-| NOAA OISST v2.1 | Primary daily SST observations | [NOAA OISST](https://www.ncei.noaa.gov/products/optimum-interpolation-sst) |
-| Copernicus Marine | Oceanographic observations and products | [Copernicus Marine Data Store](https://data.marine.copernicus.eu/) |
-| ERA5 | Atmospheric and reanalysis variables | [ERA5 Dataset](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels) |
-| NASA Ocean Color | Chlorophyll-a and related ocean-color products | [NASA Ocean Color](https://oceancolor.gsfc.nasa.gov/) |
-| NOAA Coral Reef Watch | Coral thermal-stress products | [NOAA Coral Reef Watch](https://coralreefwatch.noaa.gov/) |
+Supplementary integrations depend on data coverage, resolution, and validation requirements.
 
-**Primary dataset:** NOAA OISST v2.1 is the recommended starting point for historical SST analysis. Its daily, gridded observations provide a consistent foundation for developing and evaluating the detection pipeline.
+## System Architecture
 
-Dataset selection, access requirements, spatial coverage, licensing, and temporal resolution should be verified before each integration. Not every listed source is necessarily implemented in the current version.
+The proposed system processes historical detection and experimental forecasts through separate workflows. The API serves their outputs to a common dashboard.
 
-## Project Structure
+```mermaid
+flowchart TD
+    S["Daily SST data"] --> P["Validation and climatology"]
+    P --> D["Historical event detection"]
+    P --> F["Forecasting and evaluation"]
+    D --> A["FastAPI service"]
+    F --> A
+    A --> W["Next.js dashboard"]
+```
 
-The following is a proposed repository structure. Adapt it to the actual implementation.
+## Technology Stack
+
+| Layer | Proposed technologies |
+| --- | --- |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS, shadcn/ui |
+| Backend | Python, FastAPI |
+| Scientific processing | Xarray, NumPy, Pandas, NetCDF |
+| Forecasting and evaluation | XGBoost, scikit-learn |
+| Maps and charts | React Leaflet, OpenStreetMap, Plotly or Recharts |
+
+## Repository Structure
+
+The following layout reflects the project design. Confirm paths against your checkout before running setup commands.
 
 ```text
 MarineLens-AI/
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── app/
-│   │   ├── components/
-│   │   ├── hooks/
-│   │   ├── lib/
-│   │   ├── services/
-│   │   └── types/
-│   ├── .env.example
-│   └── package.json
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── routers/
-│   │   ├── schemas/
-│   │   └── services/
-│   ├── requirements.txt
-│   └── .env.example
-├── ml/
-│   ├── ingestion/
-│   ├── preprocessing/
-│   ├── detection/
-│   ├── forecasting/
-│   └── evaluation/
-├── data/
-│   ├── raw/
-│   ├── interim/
-│   ├── processed/
-│   └── sample/
-├── notebooks/
-├── scripts/
-├── tests/
-├── docs/
-├── .gitignore
+├── frontend/    # Dashboard and visualization components
+├── backend/     # API, request schemas, and services
+├── ml/          # Ingestion, detection, forecasting, and evaluation
+├── data/        # Local raw inputs, processed outputs, and samples
+├── notebooks/   # Exploratory analysis and experiments
+├── scripts/     # Data preparation and workflow commands
+├── tests/       # Scientific and application checks
+├── docs/        # Project documentation
 └── README.md
 ```
 
-Large datasets, generated model artifacts, credentials, and restricted data should not be committed to Git unless their distribution is explicitly permitted.
+## Local Development
 
-## Installation and Setup
+The commands below assume the proposed structure, an npm-based frontend, and a FastAPI entry point at `backend/app/main.py`. Use the dependency manifests and environment examples from your checkout as the source of truth.
 
 ### Prerequisites
 
-Install the following tools:
-
-- Node.js and npm
-- Python 3.11 or a version supported by the selected dependencies
 - Git
-- A code editor such as Visual Studio Code
+- Node.js and npm compatible with the frontend manifest
+- Python 3.11 or a version supported by the backend dependencies
 
-### 1. Clone the Repository
+### Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/MarineLens-AI.git
+git clone https://github.com/Ashwinchauhan89/MarineLens-AI.git
 cd MarineLens-AI
 ```
 
-Replace `YOUR_USERNAME` with the appropriate GitHub username and repository URL.
+### Start the Backend
 
-### 2. Start the Frontend
-
-```bash
-cd frontend
-npm install
-```
-
-Create a `.env.local` file:
-
-```env
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### 3. Start the Backend
-
-Open a separate terminal:
+From the repository root, create a virtual environment.
 
 ```bash
 cd backend
 python -m venv .venv
 ```
 
-Activate the environment.
-
-**Windows PowerShell:**
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-**Linux/macOS:**
+Activate it with `source .venv/bin/activate` on macOS or Linux, or `.\.venv\Scripts\Activate.ps1` in Windows PowerShell. Then install dependencies and start the API.
 
 ```bash
-source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
 ```
 
-Install the dependencies:
+The API documentation is available at [localhost:8000/docs](http://localhost:8000/docs) when interactive documentation is enabled.
+
+### Start the Frontend
+
+In a second terminal, switch to the `frontend` directory and install dependencies. Use `npm ci` when a compatible lockfile is available.
 
 ```bash
-pip install -r requirements.txt
+cd frontend
+npm install
 ```
 
-Start the FastAPI server:
+If the frontend uses `NEXT_PUBLIC_API_BASE_URL`, set it in `frontend/.env.local` to the API URL and route prefix configured by the backend. For example, `http://localhost:8000/api/v1` applies when the API exposes that prefix. Keep credentials in server-only configuration.
 
 ```bash
-uvicorn app.main:app --reload --port 8000
+npm run dev
 ```
 
-If the application entry point differs, update the command to match the repository structure.
+Open the development URL printed in the terminal, typically [localhost:3000](http://localhost:3000).
 
-The API documentation is generally available at [http://localhost:8000/docs](http://localhost:8000/docs) when FastAPI's interactive documentation is enabled.
+### Prepare the Data
 
-### 4. Data Preparation
-
-Download the required SST data from the official provider and place it in the configured raw-data directory.
-
-The processing pipeline should:
-
-1. Validate the downloaded files.
-2. Inspect coordinate systems, timestamps, units, and missing values.
-3. Select the intended study region.
-4. Prepare the climatology and anomaly data.
-5. Generate inputs for event detection and model evaluation.
-
-Follow the selected dataset's terms and documentation when downloading or redistributing files.
-
-## Configuration
-
-Store environment-specific settings in environment files or the deployment platform's configuration.
-
-Example frontend configuration:
-
-```env
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
-```
-
-Example backend configuration:
-
-```env
-APP_ENV=development
-DATA_DIR=../data
-```
-
-These are example settings; the backend must explicitly implement them before they have any effect.
-
-Do not place API secrets, database credentials, or private tokens in variables prefixed with `NEXT_PUBLIC_`, because those values may be exposed to the browser.
+Obtain a daily NOAA OISST NetCDF subset for the study regions and date range. Store it in the raw-data directory configured for your checkout. Keep input files, region bounds, and processing settings available locally so results can be reproduced. Exclude large datasets and generated artifacts from version control.
 
 ## Model Evaluation
 
-Forecasting performance must be evaluated using chronological train, validation, and test splits to reduce temporal leakage.
+Use chronological training, validation, and test periods. Fit preprocessing and select model settings without using the held-out test period. Exclude examples whose forecast targets cross a split boundary, and score XGBoost and persistence on the same issue dates and observations.
 
-### Regression Metrics
+| Output | Evaluation |
+| --- | --- |
+| Historical detection | Compare event boundaries and intensity with the reference implementation [3] using identical settings. |
+| SST anomaly forecasts | Report mean absolute error (MAE) and root mean square error (RMSE) in °C for each basin and horizon. |
+| Heatwave-risk classification | Report precision, recall, F1-score, and event counts using a documented matching rule. |
 
-- **MAE:** Mean Absolute Error
-- **RMSE:** Root Mean Squared Error
+Record the evaluation period, data coverage, model settings, and baseline results with each experiment. Measured forecast performance is pending.
 
-These metrics are suitable for evaluating continuous predictions such as SST or SST anomaly.
+## Limitations and Future Work
 
-### Event Classification Metrics
-
-- Precision
-- Recall
-- F1-score
-
-These metrics may be used when the model predicts whether a marine heatwave condition or event will occur.
-
-The final evaluation should compare machine learning models with an appropriate baseline, such as persistence forecasting. Report the forecast horizon, evaluation period, target variable, and limitations alongside the metrics.
-
-No performance values are claimed here; they should be added after experiments have been conducted.
-
-## Limitations
-
-- Forecast accuracy depends on the quality, coverage, and resolution of the input data.
-- Marine heatwave detection depends on the selected climatology and implementation choices.
-- Short-term forecasts are experimental and require independent validation.
-- Ecological indicators may have different spatial and temporal resolutions.
-- Associations between heatwaves and ecological variables do not, by themselves, establish causation.
-- The platform is a research and educational project and is not an operational marine warning service.
-
-## Future Scope
-
-Potential future improvements include:
-
-- Integration of additional oceanographic datasets.
-- Evaluation of advanced forecasting architectures.
-- Improved uncertainty quantification.
-- Expanded spatial analysis of the Indian Ocean.
-- Integration of additional ecological indicators.
-- Automated scientific report generation.
-- Model monitoring and reproducible experiment tracking.
-- Deployment with scalable data processing and storage infrastructure.
+- The 0.25° OISST grid supports regional analysis. Nearshore and subsurface conditions require observations or products with appropriate coverage.
+- Event counts and intensities depend on the climatology period and missing-data rules. Report those settings alongside each analysis.
+- Forecasts are experimental and intended for research and education. Longer horizons require separate validation.
+- Future work includes evaluating supplementary predictors, testing LSTM models, quantifying forecast uncertainty, and exploring ecological indicators where compatible datasets are available.
 
 ## Contributing
 
-Contributions that improve scientific correctness, data processing, software reliability, accessibility, or visualization are welcome.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Make focused changes and add tests where appropriate.
-4. Verify that the application builds and runs.
-5. Submit a pull request with a clear description of the changes.
-
-Suggested branch naming:
-
-```bash
-git checkout -b feature/your-feature-name
-```
-
-## References
-
-1. Hobday, A. J., et al. (2016). *A hierarchical approach to defining marine heatwaves*. Progress in Oceanography, 141, 227–238. [https://doi.org/10.1016/j.pocean.2015.12.014](https://doi.org/10.1016/j.pocean.2015.12.014)
-2. NOAA National Centers for Environmental Information. *Optimum Interpolation Sea Surface Temperature*. [Official Dataset](https://www.ncei.noaa.gov/products/optimum-interpolation-sst)
-3. Copernicus Marine Service. [Data Store](https://data.marine.copernicus.eu/)
-4. Hersbach, H., et al. (2020). *The ERA5 global reanalysis*. Quarterly Journal of the Royal Meteorological Society, 146, 1999–2049. [https://doi.org/10.1002/qj.3803](https://doi.org/10.1002/qj.3803)
-5. Oliver, E. C. J., et al. *marineHeatWaves: A Python package for detecting and analysing marine heatwaves*. [GitHub Repository](https://github.com/ecjoliver/marineHeatWaves)
-
-## License
-
-Select and add an appropriate open-source license before distributing the project. Until a license is included, the repository's reuse and redistribution permissions should not be assumed.
+Create a focused feature branch, verify the affected workflow, and describe the change and its validation in the pull request. For scientific changes, record the dataset version, evaluation dates, and any changes to detection or scoring rules.
 
 ## Major Project Team
 
-**Project Title:** MarineLens AI — An AI-Based Marine Heatwave Detection and Forecasting System
+| Role | Name |
+| --- | --- |
+| Student | Ashwin Chauhan |
+| Student | Sagar Panchal |
+| Student | Rani Kankhi |
+| Project guide | Prof. Priyanka Rathod |
 
-### Submitted By
+**Department of Computer Science & Engineering**  
+**Prashanti Institute of Technology & Science, Ujjain, Madhya Pradesh**  
+B.Tech Major Project, Session 2026–2027
 
-1. **Ashwin Chauhan** — Enrollment No. `0715CS231010`
-2. **Sagar Panchal** — Enrollment No. `0715CS231047`
-3. **Rani Kankhi** — Enrollment No. `0715CS231044`
+## References
 
-### Under the Guidance of
+1. Hobday, A. J., et al. (2016). *A hierarchical approach to defining marine heatwaves*. Progress in Oceanography, 141, 227–238. [DOI](https://doi.org/10.1016/j.pocean.2015.12.014)
+2. NOAA National Centers for Environmental Information. *Optimum Interpolation Sea Surface Temperature, Version 2.1*. [Dataset documentation][oisst]
+3. Oliver, E. C. J., et al. *marineHeatWaves: Python implementation for detecting and analyzing marine heatwaves*. [GitHub repository](https://github.com/ecjoliver/marineHeatWaves)
+4. Hersbach, H., et al. (2020). *The ERA5 global reanalysis*. Quarterly Journal of the Royal Meteorological Society, 146, 1999–2049. [DOI](https://doi.org/10.1002/qj.3803)
+5. Chen, T., and Guestrin, C. (2016). *XGBoost: A scalable tree boosting system*. Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 785–794. [DOI](https://doi.org/10.1145/2939672.2939785)
 
-**Prof. Priyanka Rathod**  
-Head of Department (HOD)  
-Department of Computer Science and Engineering (CSE) and Artificial Intelligence & Data Science (AI&DS)
+## License
 
-### Institution
+Consult the repository's license file or contact the maintainers for reuse permissions. External datasets are governed by their providers' terms.
 
-**Prashanti Institute of Technology & Science**  
-Ujjain, Madhya Pradesh, India
-
----
-
-**MarineLens AI**  
-*An AI-driven approach to marine heatwave research, historical analysis, and experimental forecasting.*
+[oisst]: https://www.ncei.noaa.gov/products/optimum-interpolation-sst
+[copernicus]: https://data.marine.copernicus.eu/
+[era5]: https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
+[ocean-color]: https://oceancolor.gsfc.nasa.gov/
+[coral-reef]: https://coralreefwatch.noaa.gov/
