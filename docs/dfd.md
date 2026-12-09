@@ -10,7 +10,7 @@
 
 ## 1. DFD Scope and System Boundary
 
-MarineLens AI receives SST and optional environmental data from external providers. It processes those datasets to produce:
+MarineLens AI receives daily gridded SST from NOAA OISST v2.1 in NetCDF format at 0.25° resolution. NOAA and the dashboard user are outside the system boundary. SST preprocessing, historical MHW detection, experimental SST forecasting, FastAPI, the Next.js dashboard, and Supabase PostgreSQL are inside the boundary. It processes those datasets to produce:
 
 - Quality-controlled SST observations.
 - Seasonal climatology and percentile thresholds.
@@ -26,21 +26,30 @@ The system has two distinct analytical paths:
 
 The two paths share source data and climatological information, but their outputs must remain clearly labelled as observed versus forecast.
 
+### Correspondence with the overall system diagram
+
+| System component | Level 1 DFD element |
+|---|---|
+| NOAA OISST v2.1 | E1, primary daily SST source |
+| Dashboard user | E4, external actor submitting filters and receiving visual results |
+| SST ingestion and preprocessing | 1.0–2.0, ingestion, validation, and regional subsetting |
+| Historical heatwave detection | 3.0–4.0, seasonal references, observed events, and metrics |
+| Experimental SST forecasting | 5.0–6.0, future SST estimates and threshold-based risk |
+| FastAPI backend | 7.0, request validation and result retrieval |
+| Next.js dashboard | 8.0, user input and presentation |
+| Supabase PostgreSQL | Structured records for D4 and D6 in the target architecture |
+
 ## 2. DFD Level 0 — Context Diagram
 
 The Level 0 DFD treats MarineLens AI as one process and shows its interactions with external entities.
 
 ```mermaid
 flowchart LR
-    NOAA[External Entity: NOAA OISST]
-    COP[External Entity: Copernicus Marine]
-    ERA[External Entity: ERA5]
-    USER[External Entity: User]
+    NOAA["E1 NOAA OISST v2.1"]
+    USER["E4 Dashboard user"]
     SYS((0. MarineLens AI System))
 
-    NOAA -->|Daily gridded SST| SYS
-    COP -->|Optional oceanographic data| SYS
-    ERA -->|Optional atmospheric data| SYS
+    NOAA -->|Daily gridded SST and source metadata| SYS
 
     SYS -->|SST analysis and MHW information| USER
     SYS -->|Forecasts and risk indicators| USER
@@ -52,11 +61,9 @@ flowchart LR
 | ID | Entity | Data sent to the system | Data received from the system |
 |---|---|---|---|
 | E1 | NOAA OISST | Daily gridded SST and source metadata | — |
-| E2 | Copernicus Marine | Optional oceanographic datasets | — |
-| E3 | ERA5 | Optional atmospheric variables | — |
 | E4 | Dashboard user | Region selection, date range, and analysis requests | SST summaries, MHW events, charts, forecasts, and risk indicators |
 
-NOAA OISST is the proposed primary SST source. Copernicus Marine and ERA5 are optional inputs and should only be shown as active integrations when implemented.
+Copernicus Marine and ERA5 are potential future inputs. The context and Level 1 diagrams show the primary NOAA ingestion path.
 
 ## 3. DFD Level 1 — Main System Processes
 
@@ -64,11 +71,10 @@ This diagram decomposes MarineLens AI into its main processing stages and data s
 
 ```mermaid
 flowchart TD
-    E1[ E1: NOAA OISST ]
-    E2[ E2: Copernicus Marine ]
-    E3[ E3: ERA5 ]
+    E1["E1 NOAA OISST v2.1"]
     E4[ E4: Dashboard User ]
 
+    subgraph ML["MarineLens AI"]
     P1((1.0 Data Ingestion))
     D1[(D1 Raw Dataset Store)]
     P2((2.0 Preprocessing and Quality Control))
@@ -81,12 +87,11 @@ flowchart TD
     D5[(D5 Model and Metadata Store)]
     D6[(D6 Forecast Output Store)]
     P6((6.0 Forecast MHW Risk Assessment))
-    P7((7.0 API and Analytics Service))
-    P8((8.0 Dashboard Presentation))
+    P7((7.0 FastAPI Backend))
+    P8((8.0 Next.js Dashboard))
+    end
 
-    E1 -->|Daily SST| P1
-    E2 -->|Optional ocean data| P1
-    E3 -->|Optional atmospheric data| P1
+    E1 -->|Daily gridded SST and source metadata| P1
     P1 -->|Raw files and source metadata| D1
     D1 -->|Raw observations| P2
     P2 -->|Validated and transformed SST| D2
@@ -100,6 +105,7 @@ flowchart TD
 
     D2 -->|Historical SST series/features input| P5
     D5 -->|Trained model and configuration| P5
+    P5 -->|Selected model and evaluation metadata| D5
     P5 -->|Forecast SST and prediction metadata| D6
 
     D6 -->|Forecast SST| P6
@@ -111,9 +117,11 @@ flowchart TD
     D4 -->|Observed MHW events| P7
     D6 -->|Forecasts and risk indicators| P7
 
-    E4 -->|Region/date/query parameters| P7
-    P7 -->|Validated API response| P8
-    P8 -->|Maps, charts, summaries| E4
+    E4 -->|Region, date range, analysis request| P8
+    P8 -->|Query parameters| P7
+    P7 -->|Structured API response or error details| P8
+    P8 -->|SST analysis and MHW information| E4
+    P8 -->|Forecasts and risk indicators| E4
 ```
 
 ### Level 1 process descriptions
@@ -140,7 +148,7 @@ flowchart TD
 | D5 | Model and Metadata Store | Trained model artifacts, feature definitions, model version, training metadata |
 | D6 | Forecast Output Store | Forecast SST, prediction timestamps, model metadata, forecast risk outputs |
 
-These are logical data stores; they may be implemented as files, databases, object storage, or a combination.
+D4 and D6 represent structured event and forecast records associated with Supabase PostgreSQL in the target architecture. D1, D2, D3, and D5 represent logical storage for datasets, derived references, and model artifacts. Their physical storage paths depend on the implementation.
 
 ## 4. DFD Level 2 — MHW Detection Process
 
@@ -148,33 +156,20 @@ This decomposition explains how observed SST is transformed into marine heatwave
 
 ```mermaid
 flowchart TD
-    IN1[/Input: Processed daily SST/]
-    IN2[/Input: Baseline and detection configuration/]
-    P41((4.1 Select Study Region and Grid Cells))
-    P42((4.2 Calculate Seasonal Climatology))
-    P43((4.3 Calculate 90th Percentile Threshold))
-    P44((4.4 Compare Daily SST with Threshold))
-    P45((4.5 Identify Consecutive Exceedances))
-    P46((4.6 Apply Minimum Duration and Gap Rule))
-    P47((4.7 Calculate Event Metrics))
-    OUT[/Output: Observed MHW Events and Metrics/]
-    D2[(Processed SST Store)]
-    D3[(Climatology and Threshold Store)]
-    D4[(MHW Event Store)]
+    D2[(D2 Processed SST Store)]
+    D3[(D3 Climatology and Threshold Store)]
+    D4[(D4 MHW Event Store)]
+    P41((4.1 Align Observations and References))
+    P42((4.2 Flag Threshold Exceedances))
+    P43((4.3 Apply Duration and Gap Rules))
+    P44((4.4 Calculate Event Metrics))
 
-    IN1 --> P41
-    IN2 --> P41
-    P41 -->|Regional SST by grid cell| P42
-    P42 -->|Seasonal climatology| D3
-    P42 --> P43
-    P43 -->|Daily percentile threshold| D3
-    P41 -->|Observed daily SST| P44
-    P43 --> P44
-    P44 -->|Threshold exceedance flags| P45
-    P45 -->|Candidate event periods| P46
-    P46 -->|Qualified event periods| P47
-    P47 -->|Event metrics and metadata| D4
-    P47 --> OUT
+    D2 -->|Observed daily SST| P41
+    D3 -->|Seasonal mean and daily threshold| P41
+    P41 -->|Aligned daily observations and references| P42
+    P42 -->|Dated exceedance flags| P43
+    P43 -->|Qualified periods and SST anomalies| P44
+    P44 -->|Observed events and metrics| D4
 ```
 
 ### MHW detection data
@@ -188,13 +183,10 @@ flowchart TD
 - Optional short-gap joining configuration.
 
 **Processing**
-1. Select the study region and valid grid cells.
-2. Calculate seasonal climatology from the configured baseline.
-3. Calculate the seasonally varying 90th-percentile threshold.
-4. Compare each daily SST value with its corresponding threshold.
-5. Identify consecutive threshold exceedances.
-6. Apply the minimum event duration (five days in the standard Hobday et al. definition) and the documented gap rule.
-7. Calculate event metrics.
+1. Align observed SST with the seasonal mean and 90th-percentile threshold produced by process 3.0, using the grid cell and day of year.
+2. Flag daily SST values above the corresponding threshold.
+3. Identify runs of at least five consecutive exceedance days and apply the documented short-gap rule.
+4. Calculate event intensity relative to the seasonal mean and write the observed event metrics to D4.
 
 **Outputs**
 - Event identifier.
@@ -214,7 +206,7 @@ This decomposition describes the machine-learning path. It does not replace or m
 
 ```mermaid
 flowchart TD
-    IN[/Input: Historical processed SST/]
+    IN[(D2 Processed SST Store)]
     P51((5.1 Select Forecast Region and Series))
     P52((5.2 Generate Time-Series Features))
     P53((5.3 Create Chronological Data Splits))
@@ -224,7 +216,6 @@ flowchart TD
     P56((5.6 Load Selected Trained Model))
     P57((5.7 Generate SST Forecast))
     D6[(Forecast Output Store)]
-    OUT[/Output: Forecast SST and Metadata/]
 
     IN --> P51
     P51 --> P52
@@ -235,8 +226,7 @@ flowchart TD
     D5 -->|Trained model artifact| P56
     P52 -->|Latest valid feature row| P57
     P56 --> P57
-    P57 --> D6
-    P57 --> OUT
+    P57 -->|Forecast SST and prediction metadata| D6
 ```
 
 ### Forecasting data
@@ -272,22 +262,19 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[/Forecast SST/]
-    B[/Climatological threshold for forecast dates/]
-    C((6.1 Align Forecast and Threshold Dates))
-    D((6.2 Compare Forecast SST with Threshold))
-    E((6.3 Evaluate Consecutive Forecast Exceedances))
-    F((6.4 Assign Forecast Risk Status))
-    G[(Forecast Output Store)]
-    H[/Forecast MHW Risk Response/]
+    D6[(D6 Forecast Output Store)]
+    D3[(D3 Climatology and Threshold Store)]
+    P61((6.1 Align Forecast and Threshold Dates))
+    P62((6.2 Compare Forecast SST with Threshold))
+    P63((6.3 Evaluate Consecutive Exceedances))
+    P64((6.4 Assign Forecast Risk Status))
 
-    A --> C
-    B --> C
-    C --> D
-    D -->|Exceedance indicators| E
-    E --> F
-    F --> G
-    F --> H
+    D6 -->|Forecast SST| P61
+    D3 -->|Thresholds for forecast dates| P61
+    P61 -->|Aligned forecasts and thresholds| P62
+    P62 -->|Exceedance indicators| P63
+    P63 -->|Exceedance duration and horizon coverage| P64
+    P64 -->|Forecast risk indicators| D6
 ```
 
 Risk outputs should distinguish:
@@ -298,31 +285,30 @@ Risk outputs should distinguish:
 
 Do not label a forecast-only indication as an observed or confirmed MHW event. A forecast shorter than the required consecutive duration cannot establish a five-day event.
 
-## 7. DFD Level 2 — API and Dashboard Request
+## 7. Supporting Sequence Diagram — API and Dashboard Request
 
 ```mermaid
 sequenceDiagram
     actor User
     participant UI as Next.js Dashboard
     participant API as FastAPI
-    participant SST as Processed SST Store
-    participant MHW as MHW Event Store
-    participant CLIM as Climatology Store
-    participant FC as Forecast Output Store
+    participant SST as SST and seasonal references
+    participant DB as Supabase PostgreSQL
 
     User->>UI: Select region, dates, and view
-    UI->>API: Send validated query parameters
-    API->>API: Validate request and permissions
-    API->>SST: Request observed SST
-    API->>MHW: Request observed MHW events
-    API->>CLIM: Request climatology and thresholds
-    API->>FC: Request forecasts and risk outputs
-    SST-->>API: SST observations
-    MHW-->>API: Event records
-    CLIM-->>API: Climatology and thresholds
-    FC-->>API: Forecast results
-    API-->>UI: Structured JSON response
-    UI-->>User: Render charts, maps, and summaries
+    UI->>API: Send query parameters
+    API->>API: Validate region, dates, and view
+    alt Valid request
+        API->>SST: Retrieve requested observations and references
+        SST-->>API: SST, climatology, and thresholds
+        API->>DB: Retrieve requested event, forecast, and risk records
+        DB-->>API: Structured records
+        API-->>UI: Structured JSON response
+        UI-->>User: Render maps, charts, and summaries
+    else Invalid request
+        API-->>UI: Validation error
+        UI-->>User: Show query feedback
+    end
 ```
 
 The API should return the timestamp and source of the latest observation, units, region information, and relevant model/methodology metadata.
