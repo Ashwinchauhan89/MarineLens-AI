@@ -216,23 +216,23 @@ export function TopTours({ onOpenBooking }: TopToursProps) {
             <WaveDecoration color="#00C2D1" />
           </div>
           <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#00C2D1]">
-            Curated Ocean Expeditions
+            Regional Ocean Insights
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-            Top BAJA Tours
+            Key Ocean Anomalies
           </h2>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-light">
-            Discover unforgettable adventures across sea and land—swim with marine giants, encounter pelagic predators, and experience nature like never before.
+            Explore documented marine heatwave events, sea surface temperature anomalies, and regional ecosystem impacts across global ocean basins.
           </p>
 
           {/* Filter Pills */}
           <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
             {(
               [
-                { id: 'all', label: 'All Tours (6)' },
-                { id: 'sharks', label: 'Shark Safaris' },
-                { id: 'whales', label: 'Whales & Mobulas' },
-                { id: 'scuba', label: 'Scuba & Reefs' },
+                { id: 'all', label: 'All Events (6)' },
+                { id: 'sharks', label: 'Pacific Basin' },
+                { id: 'whales', label: 'Indian Ocean' },
+                { id: 'scuba', label: 'Coral Bleaching' },
               ] as const
             ).map((tab) => (
               <button
